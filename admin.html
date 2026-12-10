@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  АДМИН-ПАНЕЛЬ ШКОЛЫ №5                                               ║
+  ║                                                                      ║
+  ║  Три файла:                                                          ║
+  ║    admin.html  — разметка (этот файл)                                ║
+  ║    admin.css   — оформление                                          ║
+  ║    admin.js    — логика; общается с сервером через api.php           ║
+  ║                                                                      ║
+  ║  Экраны:                                                             ║
+  ║    #login-screen  вход по логину и паролю                            ║
+  ║    #app           панель после входа:                                ║
+  ║        #view-posts    новости (все сотрудники)                       ║
+  ║        #view-staff    сотрудники (только директор)                   ║
+  ║        #view-profile  мой профиль и смена пароля                     ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админ-панель — Школа №5</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+  <!-- ====================================================================
+       ВХОД
+       ==================================================================== -->
+  <main id="login-screen" class="login" hidden>
+    <form id="login-form" class="card login-box" autocomplete="on">
+      <img class="login-logo" src="logo.png" alt="Школа №5">
+      <h1>Вход для сотрудников</h1>
+      <p>Школа №5 имени Ю. А. Гагарина</p>
+
+      <label class="field">
+        <span>Логин</span>
+        <input id="login-name" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </label>
+      <label class="field">
+        <span>Пароль</span>
+        <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="btn block" type="submit">Войти</button>
+      <a class="login-back" href="index.html">Вернуться на сайт</a>
+    </form>
+  </main>
+
+
+  <!-- ====================================================================
+       ПАНЕЛЬ
+       ==================================================================== -->
+  <div id="app" class="shell" hidden>
+
+    <!-- Боковая колонка -->
+    <aside class="side">
+      <div class="brand">
+        <img src="logo.png" alt="">
+        <span>Школа №5<small>Админ-панель</small></span>
+      </div>
+
+      <nav class="menu" id="menu" aria-label="Разделы">
+        <button type="button" data-view="posts" class="is-active">Новости</button>
+        <button type="button" data-view="staff" data-director>Сотрудники</button>
+        <button type="button" data-view="profile">Мой профиль</button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="who">
+          <span class="avatar" id="who-avatar"></span>
+          <div><b id="who-name"></b><small id="who-role"></small></div>
+        </div>
+        <div class="side-links">
+          <a class="btn small" href="index.html" target="_blank" rel="noopener">Открыть сайт</a>
+          <button class="btn small" id="logout" type="button">Выйти</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Контент -->
+    <main class="content">
+
+      <div id="default-pw" class="notice" hidden>
+        <span><b>Пароль ещё не меняли.</b> Сейчас стоит пароль по умолчанию — любой, кто его знает, сможет войти.</span>
+        <button class="btn small" type="button" data-go="profile">Сменить пароль</button>
+      </div>
+
+      <!-- ---------------- Новости ---------------- -->
+      <section id="view-posts">
+        <div class="page-head">
+          <div>
+            <h1>Новости</h1>
+            <p id="posts-sub"></p>
+          </div>
+          <button class="btn" id="new-post" type="button">Новый пост</button>
+        </div>
+
+        <div class="work">
+          <div>
+            <div class="tabs" id="filters" role="group" aria-label="Фильтр постов"></div>
+            <div class="posts" id="posts"></div>
+          </div>
+
+          <form class="card editor" id="editor" autocomplete="off">
+            <h2 id="editor-title">Новый пост</h2>
+
+            <label class="field">
+              <span>Заголовок</span>
+              <input id="f-title" maxlength="200" required>
+            </label>
+
+            <div class="two">
+              <label class="field">
+                <span>Рубрика</span>
+                <input id="f-cat" list="cats" placeholder="Новости" maxlength="60">
+                <datalist id="cats"></datalist>
+              </label>
+              <label class="field">
+                <span>Дата</span>
+                <input id="f-when" maxlength="40">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Коротко для карточки <small class="counter" id="lead-count">0 / 220</small></span>
+              <input id="f-lead" maxlength="220">
+            </label>
+
+            <div class="editor-tabs" role="group" aria-label="Режим текста">
+              <button type="button" id="mode-write" aria-pressed="true">Писать</button>
+              <button type="button" id="mode-preview" aria-pressed="false">Как увидят посетители</button>
+            </div>
+
+            <div id="write-pane">
+              <div class="tools">
+                <button type="button" data-tool="## ">Подзаголовок</button>
+                <button type="button" data-tool="- ">Список</button>
+              </div>
+              <textarea id="f-text" aria-label="Текст поста"></textarea>
+              <p class="muted" style="margin-top:6px;font-size:.8rem">Пустая строка — новый абзац. «## » в начале строки — подзаголовок, «- » — пункт списка.</p>
+            </div>
+            <div id="preview-pane" class="prose" hidden></div>
+
+            <div class="field">
+              <span>Фото</span>
+              <div class="photo">
+                <img id="photo-img" alt="" hidden>
+                <div class="photo-info" id="photo-info">Фото не выбрано</div>
+                <label class="btn soft small">
+                  <span id="photo-label">Выбрать</span>
+                  <input id="f-photo" type="file" accept="image/*">
+                </label>
+                <button class="btn danger small" id="photo-remove" type="button" hidden>Убрать</button>
+              </div>
+            </div>
+
+            <div class="row editor-actions">
+              <button class="btn" id="save-pub" type="button">Опубликовать</button>
+              <button class="btn soft" id="save-draft" type="button">Сохранить черновик</button>
+              <button class="btn soft" id="cancel-edit" type="button">Отмена</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---------------- Сотрудники (только директор) ---------------- -->
+      <section id="view-staff" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Сотрудники</h1>
+            <p>Кто может входить в админ-панель. Отключённый сотрудник теряет доступ сразу.</p>
+          </div>
+          <button class="btn" id="add-user" type="button">Добавить сотрудника</button>
+        </div>
+
+        <div class="staff" id="staff"></div>
+
+        <div class="roles">
+          <div class="card">
+            <h3>Директор</h3>
+            <p>Видит и правит все посты, добавляет и отключает сотрудников, меняет пароли.</p>
+          </div>
+          <div class="card">
+            <h3>Учитель</h3>
+            <p>Создаёт, публикует и правит свои посты. Чужие посты и список сотрудников не видит.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- Профиль ---------------- -->
+      <section id="view-profile" hidden>
+        <div class="page-head"><h1>Мой профиль</h1></div>
+
+        <div class="card profile">
+          <dl>
+            <dt>Имя</dt>   <dd id="pf-name"></dd>
+            <dt>Логин</dt> <dd id="pf-login"></dd>
+            <dt>Роль</dt>  <dd id="pf-role"></dd>
+          </dl>
+        </div>
+
+        <form class="card profile" id="pass-form" style="margin-top:18px">
+          <h2>Сменить пароль</h2>
+          <label class="field"><span>Текущий пароль</span><input id="pw-old" type="password" autocomplete="current-password" required></label>
+          <label class="field"><span>Новый пароль</span><input id="pw-new" type="password" autocomplete="new-password" minlength="8" required><small>Не короче 8 символов.</small></label>
+          <label class="field"><span>Новый пароль ещё раз</span><input id="pw-new2" type="password" autocomplete="new-password" required></label>
+          <p id="pw-error" class="error" role="alert"></p>
+          <button class="btn" type="submit">Сменить пароль</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ====================================================================
+       ОКНО «СОТРУДНИК» (создание и изменение)
+       ==================================================================== -->
+  <dialog id="user-dialog">
+    <form id="user-form" autocomplete="off">
+      <h2 id="ud-title">Новый сотрудник</h2>
+
+      <label class="field"><span>Имя и отчество или ФИО</span><input id="ud-name" maxlength="80" required></label>
+
+      <div class="two">
+        <label class="field"><span>Логин</span><input id="ud-login" maxlength="32" autocapitalize="none" spellcheck="false" required><small>Латиница и цифры, например ivanova</small></label>
+        <label class="field"><span>Роль</span>
+          <select id="ud-role">
+            <option value="teacher">Учитель</option>
+            <option value="director">Директор</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span id="ud-pass-label">Пароль</span>
+        <div class="pass-row">
+          <input id="ud-pass" type="text" autocomplete="new-password" spellcheck="false">
+          <button class="btn soft" id="ud-gen" type="button">Придумать</button>
+        </div>
+        <small id="ud-pass-hint">Не короче 8 символов. Передайте его сотруднику — потом он сможет сменить его сам.</small>
+      </label>
+
+      <p id="ud-error" class="error" role="alert"></p>
+      <div class="row end">
+        <button class="btn soft" id="ud-cancel" type="button">Отмена</button>
+        <button class="btn" id="ud-save" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

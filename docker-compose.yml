@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"            # сайт: http://localhost:8080  ·  админка: /admin.html
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-gagarin5}   # задайте свой в файле .env
+    volumes:
+      - school_data:/var/www/html/data
+    restart: unless-stopped
+
+volumes:
+  school_data:

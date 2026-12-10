@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<!--
+  ╔══════════════════════════════════════════════════════════════════════════╗
+  ║  САЙТ ШКОЛЫ №5 ИМЕНИ ГАГАРИНА (г. Батайск)                               ║
+  ╠══════════════════════════════════════════════════════════════════════════╣
+  ║  Один файл, три слоя:  <head> → стили  ·  <body> → разметка  ·  <script> ║
+  ║                                                                          ║
+  ║  СТРУКТУРА СТРАНИЦЫ (сверху вниз)                                        ║
+  ║    <header>          липкая шапка: логотип, меню, кнопка «для слабовид.» ║
+  ║    #home             ГЛАВНАЯ — показывается по умолчанию                 ║
+  ║      ├ #top          первый экран: заголовок, орбита, цифры              ║
+  ║      ├ .band         бегущая строка с девизом                            ║
+  ║      ├ #about        «О школе» — плитки (bento-сетка)                    ║
+  ║      ├ #history      «История» — таймлайн                                ║
+  ║      ├ #latest       5 последних новостей (карточки-ссылки)              ║
+  ║      └ #links        полезные ссылки                                     ║
+  ║    #newsview        СТРАНИЦА НОВОСТЕЙ — скрыта, пока нет #news в адресе  ║
+  ║    #contacts         контакты и подвал (видны на обеих «страницах»)      ║
+  ║                                                                          ║
+  ║  КАК РАБОТАЕТ «ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ»                                     ║
+  ║    Это одностраничник. JS смотрит на часть адреса после «#»:             ║
+  ║    «#news…» → показываем #newsview, остальное → показываем #home.        ║
+  ║                                                                          ║
+  ║  КАК ДОБАВИТЬ НОВОСТЬ                                                    ║
+  ║    1. Добавьте объект в массив NEWS (в самом низу, в <script>).          ║
+  ║    2. Если нужна карточка на главной — добавьте её в #latest.            ║
+  ╚══════════════════════════════════════════════════════════════════════════╝
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школа №5 имени Гагарина</title>
+  <meta name="claude:search" content="Сайт школы: МБОУ СОШ №5 имени Ю. А. Гагарина, город Батайск. Космическая тема, история школы с 1962 года, достижения, новости, контакты и версия для слабовидящих. Похож на лендинг школы или музейный сайт.">
+
+  <!-- Шрифты: Unbounded — заголовки, Golos Text — основной текст -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ИДЕЯ ДИЗАЙНА
+       Плакат космической эры 1962 года: кобальт ночи, красный флаг, холодная
+       бумага. Дерзость — только в первом экране: орбита вокруг «5».
+
+       СОДЕРЖАНИЕ СТИЛЕЙ
+         1. Переменные (цвета, шрифты, режим для слабовидящих)
+         2. Базовые стили
+         3. Шапка и меню
+         4. Первый экран (#top)
+         5. Бегущая строка (.band)
+         6. Общие элементы секций (.pad, .head)
+         7. «О школе» (#about, .bento)
+         8. «История» (#history, .tl)
+         9. Последние новости на главной (#latest, .news)
+        10. Полезные ссылки (#links)
+        11. Страница новостей (#newsview)
+        12. Контакты и подвал (#contacts)
+       ========================================================================== */
+
+
+    /* ==========================================================================
+       1. ПЕРЕМЕННЫЕ
+       ========================================================================== */
+    :root {
+      /* Палитра */
+      --night:     #1f4a8a;   /* основной тёмно-синий */
+      --night-2:   #3a6db3;   /* светлее — для градиентов */
+      --paper:     #f4f8fd;   /* фон страницы */
+      --card:      #ffffff;   /* фон карточек */
+      --ink:       #0f2347;   /* цвет текста */
+      --mute:      #5a6b8c;   /* приглушённый текст */
+      --red:       #2f5f9e;   /* акцент: кнопки, даты, линии */
+      --gold:      #cfe2ff;   /* акцент на тёмном фоне */
+      --line:      #d6e2f3;   /* границы */
+
+      /* Цвета для тёмных секций */
+      --on-dark:      #eef2fa;
+      --on-dark-soft: #e3edfc;   /* основной текст на тёмном */
+      --on-dark-dim:  #d3e1f7;   /* подписи на тёмном */
+
+      /* RGB-тройки: нужны, чтобы писать rgba(var(--…-rgb), .3) */
+      --night-rgb:   31, 74, 138;
+      --on-dark-rgb: 238, 242, 250;
+      --gold-rgb:    207, 226, 255;
+
+      /* «Смысловые» переменные — именно их используют компоненты.
+         В режиме для слабовидящих переопределяются только они. */
+      --page-bg:    var(--paper);
+      --text:       var(--ink);
+      --section-bg: var(--night);     /* фон тёмной секции «История» */
+      --section-fg: var(--on-dark);
+      --card-bg:    var(--card);
+      --muted:      var(--mute);
+      --font-size:  17px;
+
+      /* Размеры */
+      --header-h:   68px;                         /* высота шапки */
+      --scroll-gap: calc(var(--header-h) + 16px); /* отступ при прокрутке к якорю */
+      --radius:     22px;                         /* скругление карточек */
+
+      /* Шрифты */
+      --display: "Unbounded", "Arial Black", sans-serif;
+      --body:    "Golos Text", "Segoe UI", Arial, sans-serif;
+    }
+
+    /* Режим для слабовидящих: чёрный фон, жёлтый акцент, крупнее текст.
+       Включается классом body.lv (см. кнопку #lv в шапке и JS внизу). */
+    body.lv {
+      --lv-accent:  #ffe600;
+      --page-bg:    #000;
+      --text:       #fff;
+      --section-bg: #000;
+      --section-fg: var(--lv-accent);
+      --card-bg:    #000;
+      --line:       var(--lv-accent);
+      --muted:      #fff;
+      --red:        var(--lv-accent);   /* красный акцент становится жёлтым */
+      --font-size:  21px;
+    }
+
+
+    /* ==========================================================================
+       2. БАЗОВЫЕ СТИЛИ
+       ========================================================================== */
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font: 400 var(--font-size)/1.6 var(--body);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      text-wrap: balance;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    a { color: inherit; }
+
+    /* Видимая рамка фокуса для навигации с клавиатуры */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Центрирующий контейнер: все секции вкладывают контент в .wrap */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Маленькая подпись над заголовком («О школе», «История»…) */
+    .eyebrow {
+      font: 600 .78rem/1 var(--body);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* На тёмных секциях подпись золотая */
+    .hero .eyebrow,
+    .nhero .eyebrow,
+    #history .eyebrow,
+    #contacts .eyebrow {
+      color: var(--gold);
+    }
+
+    /* Кнопки — используются в нескольких местах, поэтому лежат здесь */
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btns--spaced { margin-top: 28px; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font: 600 .95rem var(--body);
+      padding: 15px 26px;
+      border-radius: 99px;
+      background: var(--red);
+      color: #fff;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn.ghost {                      /* кнопка-контур */
+      background: none;
+      border: 1.5px solid rgba(var(--on-dark-rgb), .5);
+    }
+
+    body.lv .btn { color: #000; }
+    body.lv .btn.ghost {
+      color: var(--lv-accent);
+      border-color: var(--lv-accent);
+    }
+
+    /* Уважаем системную настройку «уменьшить движение» */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+
+    /* ==========================================================================
+       3. ШАПКА И МЕНЮ
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(var(--night-rgb), .92);
+      backdrop-filter: blur(10px);
+      color: var(--on-dark);
+    }
+    body.lv header {
+      background: #000;
+      border-bottom: 2px solid var(--lv-accent);
+    }
+
+    .bar {                            /* строка внутри шапки */
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: var(--header-h);
+    }
+
+    /* Логотип + название */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font: 600 .8rem/1.2 var(--display);
+    }
+    .logo img {
+      display: block;
+      height: 44px;
+      width: auto;
+    }
+    .logo span small {
+      display: block;
+      font: 400 .68rem var(--body);
+      opacity: .7;
+      letter-spacing: .04em;
+    }
+
+    /* Главное меню (на телефонах скрывается) */
+    nav {
+      margin-left: auto;
+      display: flex;
+      gap: 26px;
+    }
+    nav a {
+      text-decoration: none;
+      font-size: .92rem;
+      opacity: .85;
+    }
+    nav a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+    /* Текущий раздел (атрибут ставит JS в функции route) */
+    nav a[aria-current="page"] {
+      opacity: 1;
+      color: var(--gold);
+      box-shadow: 0 2px 0 var(--gold);
+    }
+
+    /* Кнопка «Новости» — заменяет меню на телефонах */
+    .mnews {
+      display: none;
+      margin-left: auto;
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    body.lv .mnews {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+    /* Кнопка «Для слабовидящих» */
+    .lvbtn {
+      border: 1px solid rgba(var(--on-dark-rgb), .45);
+      background: none;
+      color: inherit;
+      border-radius: 99px;
+      padding: 8px 14px;
+      font: 500 .82rem var(--body);
+      cursor: pointer;
+    }
+    .lvbtn:hover { background: rgba(255, 255, 255, .1); }
+
+    @media (max-width: 860px) {
+      nav     { display: none; }
+      .mnews  { display: inline-block; }
+      .lvbtn  { margin-left: 0; }
+    }
+
+
+    /* ==========================================================================
+       4. ПЕРВЫЙ ЭКРАН (#top)
+       ========================================================================== */
+    #top {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;               /* чтобы z-index:-1 у звёзд не «ушёл» под страницу */
+      background: radial-gradient(120% 90% at 78% 40%, var(--night-2), var(--night) 60%);
+      color: var(--on-dark);
+    }
+    body.lv #top { background: #000; }
+
+    /* Холст со звёздами растянут на весь блок и лежит под текстом */
+    #stars {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* Две колонки: слева текст, справа орбита */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 30px;
+      padding: 70px 20px 40px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin: 18px 0 22px;
+    }
+    .hero h1 em {                       /* «Юрия Гагарина» — золотым */
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero p.lead {
+      max-width: 34em;
+      font-size: 1.12rem;
+      opacity: .88;
+      margin: 0 0 30px;
+    }
+
+    /* Орбита: SVG с логотипом и двумя вращающимися «спутниками» */
+    .orbit {
+      position: relative;
+      width: min(100%, 500px);
+      justify-self: center;
+      aspect-ratio: 1;
+    }
+    .orbit svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .spin1 { transform-origin: 260px 260px; animation: spin 38s linear infinite; }
+    .spin2 { transform-origin: 260px 260px; animation: spin 70s linear infinite reverse; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Четыре цифры под заголовком */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 30px;
+      border-top: 1px solid rgba(var(--on-dark-rgb), .22);
+    }
+    .facts div { padding: 24px 18px 26px 0; }
+    .facts b {
+      display: block;
+      font: 800 clamp(1.5rem, 3vw, 2.3rem)/1 var(--display);
+      color: var(--gold);
+    }
+    .facts span {
+      display: block;
+      margin-top: 8px;
+      max-width: 16em;
+      font-size: .88rem;
+      opacity: .8;
+    }
+
+    @media (max-width: 860px) {
+      .hero  { grid-template-columns: 1fr; padding-top: 40px; }
+      .orbit { width: min(80%, 380px); order: -1; }   /* на телефоне орбита — сверху */
+      .facts { grid-template-columns: 1fr 1fr; }
+    }
+
+
+    /* ==========================================================================
+       5. БЕГУЩАЯ СТРОКА (.band)
+       ========================================================================== */
+    .band {
+      background: var(--red);
+      color: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 16px 0;
+      font: 800 clamp(1.1rem, 2.4vw, 1.8rem)/1 var(--display);
+    }
+    body.lv .band {
+      background: #000;
+      color: var(--lv-accent);
+      border-block: 2px solid var(--lv-accent);
+    }
+
+    /* Лента сдвигается на −50% и начинается заново. Поэтому в HTML
+       текст записан ДВАЖДЫ подряд — шов между кругами не виден. */
+    .band-track {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+    }
+    .band span { margin: 0 28px; }
+    .band i {
+      font-style: normal;
+      color: var(--gold);
+      margin: 0 6px;
+    }
+
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+
+    /* ==========================================================================
+       6. ОБЩИЕ ЭЛЕМЕНТЫ СЕКЦИЙ
+       ========================================================================== */
+    section.pad { padding: 96px 0; }
+
+    /* Шапка секции: слева заголовок, справа пояснение */
+    .head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 46px;
+    }
+    .head h2 {
+      font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      margin-top: 14px;
+    }
+    .head p {
+      margin: 0;
+      max-width: 32em;
+      color: var(--muted);
+    }
+
+    /* При переходе по якорю секция не прячется под липкой шапкой */
+    #home section,
+    #newsview .art { scroll-margin-top: var(--scroll-gap); }
+
+
+    /* ==========================================================================
+       7. «О ШКОЛЕ» (#about) — bento-сетка из 5 плиток
+       Сетка в 6 колонок:  [ t1 (3) ][ t2 (3) ]
+                           [ t3 (2) ][ t4 (2) ][ t5 (2) ]
+       ========================================================================== */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+      padding: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -22px rgba(var(--night-rgb), .45);
+    }
+    .tile h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+    .tile .num {                       /* крупная цифра/слово в углу плитки */
+      font: 800 3rem/1 var(--display);
+      color: var(--red);
+      margin-bottom: 24px;
+    }
+
+    /* Ширина плиток */
+    .t1 { grid-column: span 3; }
+    .t2 { grid-column: span 3; }
+    .t3, .t4, .t5 { grid-column: span 2; }
+
+    /* Первая плитка — тёмная, с золотым кругом в углу */
+    .t1 {
+      position: relative;
+      overflow: hidden;
+      background: var(--night);
+      color: var(--on-dark);
+      border-color: transparent;
+    }
+    .t1 p   { color: var(--on-dark-soft); }
+    .t1 .num { color: var(--gold); }
+    .t1::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--gold-rgb), .4);
+      box-shadow: 0 0 0 30px rgba(var(--gold-rgb), .07);
+    }
+    body.lv .t1 {
+      background: #000;
+      border: 2px solid var(--lv-accent);
+    }
+    body.lv .t1 p { color: #fff; }
+
+    @media (max-width: 860px) {
+      .head          { grid-template-columns: 1fr; }
+      .bento         { grid-template-columns: 1fr; }
+      .tile          { grid-column: auto !important; }
+      section.pad    { padding: 68px 0; }
+    }
+
+
+    /* ==========================================================================
+       8. «ИСТОРИЯ» (#history) — вертикальный таймлайн
+       Сетка события:  [ год (150px) ]│[ текст ]   — линия и точка рисуются
+       псевдоэлементами (.tl::before — линия, .ev::before — точка).
+       ========================================================================== */
+    #history {
+      background: var(--section-bg);
+      color: var(--section-fg);
+    }
+    #history .head p { color: var(--on-dark-dim); }
+    body.lv #history .head p { color: #fff; }
+
+    .tl {
+      position: relative;
+      display: grid;
+      gap: 0;
+    }
+    .tl::before {                      /* вертикальная линия */
+      content: "";
+      position: absolute;
+      left: 150px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(var(--gold), var(--red));
+    }
+
+    .ev {
+      position: relative;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      padding: 0 0 38px;
+    }
+    .ev::before {                      /* кружок на линии */
+      content: "";
+      position: absolute;
+      left: 143px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--night);
+      border: 3px solid var(--red);
+    }
+    .ev .y {                           /* год и подпись слева */
+      padding-right: 36px;
+      text-align: right;
+      font: 800 1.6rem/1 var(--display);
+      color: var(--gold);
+    }
+    .ev .y small {
+      display: block;
+      margin-top: 6px;
+      font: 500 .72rem var(--body);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--on-dark-dim);
+    }
+    .ev .t {                           /* текст события справа */
+      padding-left: 40px;
+      max-width: 46em;
+    }
+    .ev h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .ev p {
+      margin: 0;
+      color: var(--on-dark-soft);
+    }
+
+    body.lv .ev .y small,
+    body.lv .ev p        { color: #fff; }
+    body.lv .ev::before  { background: #000; }
+
+    /* Девиз школы под таймлайном */
+    .quote {
+      margin: 30px 0 0 190px;
+      padding: 26px 30px;
+      border-left: 4px solid var(--red);
+      border-radius: 0 18px 18px 0;
+      background: rgba(255, 255, 255, .06);
+      font: 600 clamp(1.1rem, 2vw, 1.5rem)/1.35 var(--display);
+    }
+    .quote small {
+      display: block;
+      margin-top: 10px;
+      font: 400 .85rem var(--body);
+      color: var(--on-dark-dim);
+    }
+
+    @media (max-width: 700px) {
+      .tl::before { left: 6px; }
+      .ev         { grid-template-columns: 1fr; padding-left: 32px; }
+      .ev::before { left: 0; }
+      .ev .y      { text-align: left; padding: 0 0 10px; }
+      .ev .t      { padding-left: 0; }
+      .quote      { margin-left: 0; }
+    }
+
+
+    /* ==========================================================================
+       9. ПОСЛЕДНИЕ НОВОСТИ НА ГЛАВНОЙ (#latest)
+       Карточки — это ссылки на #news-<id>, JS откроет нужную новость.
+       ========================================================================== */
+    .news {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 26px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: transform .25s, border-color .25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+    }
+    .card time {
+      font: 600 .78rem var(--body);
+      letter-spacing: .08em;
+      color: var(--red);
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .card .go {                        /* «Читать →» прижато к низу карточки */
+      margin-top: auto;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    /* Главная новость: тёмная и в два раза шире */
+    .card.wide {
+      grid-column: span 2;
+      background: var(--night);
+      color: var(--on-dark);
+      border-color: transparent;
+    }
+    .card.wide p    { color: var(--on-dark-soft); }
+    .card.wide time { color: var(--gold); }
+    body.lv .card.wide {
+      background: #000;
+      border: 2px solid var(--lv-accent);
+    }
+    body.lv .card.wide p { color: #fff; }
+
+    @media (max-width: 860px) {
+      .news       { grid-template-columns: 1fr; }
+      .card.wide  { grid-column: auto; }
+    }
+
+
+    /* ==========================================================================
+       10. ПОЛЕЗНЫЕ ССЫЛКИ (#links)
+       ========================================================================== */
+    #links { padding: 0 0 96px; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chips a {
+      padding: 12px 20px;
+      border: 1.5px solid var(--line);
+      border-radius: 99px;
+      background: var(--card-bg);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .95rem;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .chips a:hover {
+      background: var(--night);
+      color: #fff;
+      border-color: var(--night);
+    }
+    body.lv .chips a:hover {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+
+    /* ==========================================================================
+       11. СТРАНИЦА НОВОСТЕЙ (#newsview)
+       ========================================================================== */
+
+    /* Атрибут hidden должен побеждать любой display */
+    [hidden] { display: none !important; }
+
+    /* --- Заголовок страницы --- */
+    .nhero {
+      position: relative;
+      overflow: hidden;
+      padding: 60px 0 44px;
+      background: radial-gradient(120% 120% at 85% 0%, var(--night-2), var(--night) 65%);
+      color: var(--on-dark);
+    }
+    .nhero::after {                    /* декоративный золотой круг */
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -90px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--gold-rgb), .35);
+      box-shadow: 0 0 0 36px rgba(var(--gold-rgb), .06);
+    }
+    body.lv .nhero {
+      background: #000;
+      border-bottom: 2px solid var(--lv-accent);
+    }
+    .nhero h1 {
+      position: relative;
+      font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+      font-weight: 800;
+      margin: 16px 0 14px;
+    }
+    .nhero p {
+      position: relative;
+      max-width: 38em;
+      margin: 0;
+      opacity: .85;
+    }
+    .nbody { padding: 38px 0 90px; }
+
+    /* --- Кнопки-фильтры по рубрикам (рисует JS: renderFilters) --- */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 26px;
+    }
+    .filters button {
+      padding: 10px 18px;
+      border: 1.5px solid var(--line);
+      border-radius: 99px;
+      background: var(--card-bg);
+      color: var(--text);
+      font: 500 .93rem var(--body);
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .filters button:hover { border-color: var(--night); }
+    .filters button[aria-pressed="true"] {           /* выбранная рубрика */
+      background: var(--night);
+      color: #fff;
+      border-color: var(--night);
+    }
+    body.lv .filters button[aria-pressed="true"] {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+    /* --- Список новостей (рисует JS: renderList) ---
+       Каждая новость — <details>: summary всегда виден, .full раскрывается. */
+    .alist {
+      display: grid;
+      gap: 14px;
+    }
+    .art {
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: border-color .2s, box-shadow .25s;
+    }
+    .art:hover { border-color: var(--red); }
+    .art[open] {
+      border-color: var(--night);
+      box-shadow: 0 18px 40px -26px rgba(var(--night-rgb), .5);
+    }
+    body.lv .art[open] { border-color: var(--lv-accent); }
+
+    /* Свёрнутая часть: дата+рубрика | заголовок+анонс | стрелка */
+    .art summary {
+      display: grid;
+      grid-template-columns: 130px 1fr 28px;
+      gap: 18px;
+      align-items: start;
+      padding: 22px 26px;
+      list-style: none;
+      cursor: pointer;
+    }
+    .art summary::-webkit-details-marker { display: none; }   /* Safari: убрать родной треугольник */
+
+    .art .when {
+      padding-top: 4px;
+      font: 600 .8rem/1.3 var(--body);
+      letter-spacing: .08em;
+      color: var(--red);
+    }
+    .art .tag {                        /* плашка с названием рубрики */
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      font: 500 .72rem var(--body);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .art h2 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 6px;
+    }
+    .art .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Стрелка-шеврон: круг + уголок; при открытии переворачивается */
+    .art .chev {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      margin-top: 2px;
+      border: 1.5px solid var(--line);
+      border-radius: 50%;
+      transition: transform .25s, background .25s;
+    }
+    .art .chev::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .art[open] .chev {
+      transform: rotate(180deg);
+      background: var(--night);
+      color: #fff;
+      border-color: var(--night);
+    }
+    body.lv .art[open] .chev {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+    /* Раскрытая часть: полный текст новости.
+       Левый отступ 174px выравнивает текст по заголовку над ним. */
+    .art .full {
+      max-width: 52em;
+      padding: 0 26px 28px 174px;
+    }
+    .art .full p  { margin: 0 0 14px; }
+    .art .full ul { margin: 0 0 16px; padding-left: 1.2em; }
+    .art .full li { margin-bottom: 8px; }
+    .art .full h3 {
+      font: 600 1rem var(--display);
+      margin: 20px 0 10px;
+    }
+    .art .full img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 6px 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .art .full a {
+      color: var(--red);
+      font-weight: 500;
+      text-underline-offset: 3px;
+    }
+    body.lv .art .full a { color: var(--lv-accent); }
+
+    /* Список ссылок-кнопок внутри новости (ul.dl) */
+    .dl {
+      display: grid;
+      gap: 8px;
+      margin: 6px 0 4px;
+      padding: 0 !important;
+      list-style: none;
+    }
+    .dl a {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      color: var(--text) !important;
+      font-weight: 500 !important;
+      text-decoration: none !important;
+      transition: border-color .2s, background .2s;
+    }
+    .dl a:hover { border-color: var(--red); }
+    .dl a::before {                    /* значок слева: ▶ — видео/ссылка, ▤ — PDF */
+      content: "▶";
+      color: var(--red);
+      font-size: .8rem;
+    }
+    .dl a.pdf::before {
+      content: "▤";
+      font-size: 1rem;
+    }
+    body.lv .dl a::before { color: var(--lv-accent); }
+
+    /* Блок «Архив новостей» внизу */
+    .nmore {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 34px;
+      padding: 22px 26px;
+      border-radius: var(--radius);
+      background: var(--night);
+      color: var(--on-dark);
+    }
+    body.lv .nmore {
+      background: #000;
+      border: 2px solid var(--lv-accent);
+    }
+    .nmore p {
+      margin: 0;
+      max-width: 34em;
+      font-size: .95rem;
+      opacity: .88;
+    }
+    .nmore .btn {
+      background: var(--gold);
+      color: var(--night);
+    }
+    body.lv .nmore .btn {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+    /* Сообщение, если в рубрике нет новостей */
+    .empty {
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .art summary { grid-template-columns: 1fr 28px; gap: 10px 14px; padding: 18px; }
+      .art .when   { grid-column: 1 / -1; padding: 0; }
+      .art .full   { padding: 0 18px 22px; }
+      .nhero       { padding: 40px 0 32px; }
+    }
+
+
+    /* ==========================================================================
+       12. КОНТАКТЫ И ПОДВАЛ (#contacts)
+       ========================================================================== */
+    #contacts {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 0 60px;
+      background: var(--night);
+      color: var(--on-dark);
+    }
+    body.lv #contacts {
+      background: #000;
+      border-top: 2px solid var(--lv-accent);
+    }
+    #contacts::before {                /* декоративный круг справа сверху */
+      content: "";
+      position: absolute;
+      right: -180px;
+      top: -180px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--on-dark-rgb), .12);
+      box-shadow: 0 0 0 70px rgba(var(--on-dark-rgb), .04);
+    }
+    #contacts h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      margin: 14px 0 20px;
+    }
+
+    /* Две колонки: слева данные, справа «карта» */
+    .cgrid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+    }
+
+    /* Крупный телефон */
+    .big {
+      display: inline-block;
+      margin: 6px 0 24px;
+      font: 800 clamp(1.5rem, 3.4vw, 2.4rem)/1.15 var(--display);
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* Таблица «подпись — значение» */
+    .rows {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid rgba(var(--on-dark-rgb), .2);
+    }
+    .rows div {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(var(--on-dark-rgb), .2);
+    }
+    .rows span {
+      font-size: .9rem;
+      opacity: .7;
+    }
+    .rows b {
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Карточка-«карта»: схематичный SVG + адрес + кнопка маршрута */
+    .map {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+      padding: 28px;
+      border: 1px solid rgba(var(--on-dark-rgb), .18);
+      border-radius: 24px;
+      background: linear-gradient(160deg, var(--night-2), #0c1a55);
+    }
+    body.lv .map {
+      background: #000;
+      border: 2px solid var(--lv-accent);
+    }
+    .map svg {
+      width: 100%;
+      height: auto;
+    }
+    .map-title { font: 600 1rem var(--display); }
+    .map-city {
+      margin: 8px 0 18px;
+      font-size: .92rem;
+      opacity: .75;
+    }
+
+    /* Подвал */
+    footer {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(var(--on-dark-rgb), .2);
+      font-size: .85rem;
+      opacity: .75;
+    }
+
+    /* Ссылка на админ-панель в самом низу сайта */
+    .staff-link {
+      flex-basis: 100%;
+      text-align: right;
+      font-size: .8rem;
+      text-decoration: none;
+      opacity: .8;
+    }
+    .staff-link:hover { text-decoration: underline; opacity: 1; }
+
+    @media (max-width: 860px) {
+      .cgrid     { grid-template-columns: 1fr; }
+      #contacts  { padding-top: 68px; }
+    }
+
+    /* ==========================================================================
+       ЭКРАН ЗАГРУЗКИ (#preloader)
+       Закрывает страницу, пока всё грузится, затем плавно исчезает.
+       Минимальное время показа и аварийный таймер — в скрипте сразу под <body>.
+       ========================================================================== */
+    html.is-loading { overflow: hidden; }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 40%, var(--night-2), var(--night) 70%);
+      color: var(--on-dark);
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pl-inner {
+      display: grid;
+      justify-items: center;
+      gap: 22px;
+      padding: 20px;
+      text-align: center;
+    }
+    .pl-logo {
+      width: min(34vw, 160px);
+      height: auto;
+      animation: pl-pulse 1.8s ease-in-out infinite;
+    }
+    .pl-bar {
+      width: min(60vw, 220px);
+      height: 3px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: rgba(var(--on-dark-rgb), .18);
+    }
+    .pl-bar::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--gold);
+      animation: pl-slide 1.2s ease-in-out infinite;
+    }
+    .pl-text {
+      font: 600 .78rem/1 var(--body);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--on-dark-dim);
+    }
+
+    @keyframes pl-pulse {
+      0%, 100% { transform: scale(1);    opacity: .9; }
+      50%      { transform: scale(1.06); opacity: 1;  }
+    }
+    @keyframes pl-slide {
+      from { transform: translateX(-100%); }
+      to   { transform: translateX(250%);  }
+    }
+
+    /* ===== БАННЕР С ФОТО + СИНЯЯ ПОЛОСА ===== */
+    #top { background: #fff; color: var(--ink); }
+    body.lv #top { background: #000; }
+    .banner { padding-top: 22px; }
+    .banner img { display: block; width: 100%; height: auto; border-radius: 26px; }
+    .banner-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .topband {
+      position: relative; isolation: isolate; overflow: hidden; margin-top: 22px;
+      background: radial-gradient(120% 120% at 80% 0%, var(--night-2), var(--night) 65%);
+      color: var(--on-dark);
+    }
+    body.lv .topband { background: #000; }
+    .tb-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; padding: 38px 0 14px; }
+    .tb-row .lead { max-width: 40em; margin: 0; font-size: 1.12rem; opacity: .92; }
+    .topband .btn:not(.ghost), #history .btn:not(.ghost), #contacts .btn:not(.ghost) { background: #fff; color: var(--night); }
+    @media (max-width: 760px) {
+      .banner img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 88% 50%; }
+      .banner-h1 { position: static; width: auto; height: auto; clip: auto; white-space: normal;
+                   margin: 18px 0 0; font-size: 1.7rem; color: var(--night); }
+      body.lv .banner-h1 { color: var(--lv-accent); }
+    }
+  </style>
+
+  <!-- Без JavaScript экран загрузки не нужен — иначе он закрыл бы сайт навсегда -->
+  <noscript><style>#preloader { display: none; }</style></noscript>
+</head>
+
+
+<body>
+
+  <!-- ======================================================================
+       ЭКРАН ЗАГРУЗКИ
+       Скрывается скриптом ниже, когда страница полностью загрузится.
+       ====================================================================== -->
+  <div id="preloader" role="status" aria-live="polite" aria-label="Загрузка сайта">
+    <div class="pl-inner">
+      <img class="pl-logo" src="logo.png" alt="" width="160">
+      <div class="pl-bar" aria-hidden="true"></div>
+      <div class="pl-text">Загрузка</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('preloader');
+      if (!el) return;
+
+      var root = document.documentElement;
+      var MIN_SHOW = 900;     // минимум, мс: чтобы экран не мигал на быстром интернете
+      var MAX_SHOW = 6000;    // максимум, мс: аварийно скрыть, даже если что-то грузится вечно
+      var startedAt = Date.now();
+      var hidden = false;
+
+      root.classList.add('is-loading');
+
+      function hide() {
+        if (hidden) return;
+        hidden = true;
+        root.classList.remove('is-loading');
+        el.classList.add('done');
+        el.addEventListener('transitionend', function () { el.remove(); }, { once: true });
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 1000);  // если анимации отключены
+      }
+
+      function onReady() {
+        setTimeout(hide, Math.max(0, MIN_SHOW - (Date.now() - startedAt)));
+      }
+
+      if (document.readyState === 'complete') onReady();
+      else addEventListener('load', onReady);
+
+      setTimeout(hide, MAX_SHOW);
+    })();
+  </script>
+
+  <!-- ======================================================================
+       ШАПКА (липкая, видна на всех «страницах»)
+       data-nav нужен JS, чтобы подсвечивать текущий раздел.
+       ====================================================================== -->
+  <header>
+    <div class="wrap bar">
+
+      <a class="logo" href="#top">
+        <img src="logo.png" alt="" height="44">
+        <span>СОШ №5 им. Гагарина<small>г. Батайск</small></span>
+      </a>
+
+      <nav aria-label="Основное меню">
+        <a href="#top"      data-nav="home">Главная</a>
+        <a href="#about">О школе</a>
+        <a href="#history">История</a>
+        <a href="#news"     data-nav="news">Новости</a>
+        <a href="#links">Ресурсы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <!-- Только для телефонов: вместо скрытого меню -->
+      <a class="mnews" href="#news" data-nav="news">Новости</a>
+
+      <!-- Включает/выключает режим для слабовидящих (логика — в JS внизу) -->
+      <button class="lvbtn" id="lv" type="button" aria-pressed="false">👁 Для слабовидящих</button>
+
+    </div>
+  </header>
+
+
+  <!-- ======================================================================
+       ГЛАВНАЯ СТРАНИЦА
+       Скрывается целиком, когда открыты новости (атрибут hidden ставит JS).
+       ====================================================================== -->
+  <div id="home">
+
+    <!-- ---------- Первый экран ---------- -->
+    <section id="top">
+      <div class="wrap banner">
+        <img src="banner.jpg" width="1600" height="640" fetchpriority="high"
+             alt="Средняя общеобразовательная школа №5 имени Ю. А. Гагарина, г. Батайск, Ростовская область">
+        <h1 class="banner-h1">Школа имени Юрия Гагарина</h1>
+      </div>
+
+      <div class="topband">
+        <canvas id="stars" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <div class="tb-row">
+            <p class="lead">Батайск · основана в 1962 году. Девиз первого директора звучит до сих пор: «И это преодолеем». Больше шестидесяти лет, три этажа и один космический характер.</p>
+            <div class="btns">
+              <a class="btn" href="#about">Поехали!</a>
+              <a class="btn ghost" href="#history">История школы</a>
+            </div>
+          </div>
+
+        <div class="facts">
+          <div><b>1962</b>      <span>год, когда школа получила имя Гагарина и открыла двери</span></div>
+          <div><b>12 апреля</b> <span>ежегодная встреча выпускников с 1965 года</span></div>
+          <div><b>2006</b>      <span>начало работы областной пилотной площадки «IT-школа»</span></div>
+          <div><b>Первые</b>    <span>в городе, кто ввёл дистанционное образование</span></div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+
+    <!-- ---------- Бегущая строка с девизом ----------
+         Внутри .band-track одинаковый набор повторён 2 раза (по 4 фразы):
+         анимация сдвигает ленту ровно на половину и зацикливается без шва. -->
+    <div class="band" aria-hidden="true">
+      <div class="band-track">
+        <span>И это преодолеем</span><i>★</i>
+        <span>И это преодолеем</span><i>★</i>
+        <span>И это преодолеем</span><i>★</i>
+        <span>И это преодолеем</span><i>★</i>
+
+        <span>И это преодолеем</span><i>★</i>
+        <span>И это преодолеем</span><i>★</i>
+        <span>И это преодолеем</span><i>★</i>
+        <span>И это преодолеем</span><i>★</i>
+      </div>
+    </div>
+
+
+    <!-- ---------- О школе: пять плиток ---------- -->
+    <section class="pad" id="about">
+      <div class="wrap">
+
+        <div class="head">
+          <div>
+            <span class="eyebrow">О школе</span>
+            <h2>Традиции космоса, технологии сегодняшнего дня</h2>
+          </div>
+          <p>Школа носит имя первого человека в космосе и держит планку: от первого в городе дистанционного обучения до победы в национальном проекте.</p>
+        </div>
+
+        <div class="bento">
+          <article class="tile t1">
+            <div class="num">IT</div>
+            <div>
+              <h3>Областная «IT-школа»</h3>
+              <p>С 2006 года школа работает как областная пилотная площадка по информатизации образования.</p>
+            </div>
+          </article>
+
+          <article class="tile t2">
+            <div class="num">№1</div>
+            <div>
+              <h3>Дистанционное образование</h3>
+              <p>Первой в городе школа ввела его по договору с Ростовским колледжем связи и информатики (РКСИ).</p>
+            </div>
+          </article>
+
+          <article class="tile t3">
+            <div class="num">2008</div>
+            <div>
+              <h3>«Образование-2008»</h3>
+              <p>Программа школы победила в национальном проекте «Образование».</p>
+            </div>
+          </article>
+
+          <article class="tile t4">
+            <div class="num">1980</div>
+            <div>
+              <h3>Школьный музей</h3>
+              <p>Хранит память о школе, о Гагарине и о встречах с космонавтом Виталием Горбатко.</p>
+            </div>
+          </article>
+
+          <article class="tile t5">
+            <div class="num">12.04</div>
+            <div>
+              <h3>День встречи выпускников</h3>
+              <p>Традиция началась в 1965 году: каждый год 12 апреля, в день полёта Гагарина.</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ---------- История: таймлайн ----------
+         Чтобы добавить событие, скопируйте любой блок .ev и поменяйте текст. -->
+    <section class="pad" id="history">
+      <div class="wrap">
+
+        <div class="head">
+          <div>
+            <span class="eyebrow">История</span>
+            <h2>От стройки 1960 года до IT-школы</h2>
+          </div>
+          <p>Школу построили, потому что соседние №1 и №2 были переполнены. С тех пор в её летописи десятки людей, которые делали её такой, какая она есть.</p>
+        </div>
+
+        <div class="tl">
+
+          <div class="ev">
+            <div class="y">1960<small>Стройка</small></div>
+            <div class="t">
+              <h3>Начало строительства</h3>
+              <p>Школы №1 и №2 не вмещали всех детей, и решили построить новую. Трёхэтажное здание возвели примерно за два года. Прорабом был Иван Гаврилович Дмитренко.</p>
+            </div>
+          </div>
+
+          <div class="ev">
+            <div class="y">1962<small>Имя и девиз</small></div>
+            <div class="t">
+              <h3>Школе присвоено имя Юрия Гагарина</h3>
+              <p>Первым директором стал Александр Александрович Новиков. На первом педсовете 24 августа прозвучал девиз школы, а 1 сентября начались занятия.</p>
+            </div>
+          </div>
+
+          <div class="ev">
+            <div class="y">1965<small>Традиция</small></div>
+            <div class="t">
+              <h3>Первая встреча выпускников</h3>
+              <p>Выпускники этого года решили собираться каждый год 12 апреля, в день полёта Гагарина. Традиция живёт до сих пор.</p>
+            </div>
+          </div>
+
+          <div class="ev">
+            <div class="y">1976<small>Новый директор</small></div>
+            <div class="t">
+              <h3>Тир для военной подготовки</h3>
+              <p>Директором назначен А. Ф. Даниленко. При нём построили школьный тир. Ранее директор А. Г. Соколов оборудовал кабинет физики и получил звание «Отличник народного просвещения».</p>
+            </div>
+          </div>
+
+          <div class="ev">
+            <div class="y">1978–79<small>Дорога к Гагарину</small></div>
+            <div class="t">
+              <h3>На родину Гагарина и встреча с космонавтом</h3>
+              <p>В июле 1978 года школьники поехали на родину Юрия Гагарина. В апреле 1979 года к ним приехал космонавт Виталий Горбатко, выпускник Батайского авиаучилища и друг Гагарина. При директоре П. Г. Павленко достроили столовую и благоустроили территорию.</p>
+            </div>
+          </div>
+
+          <div class="ev">
+            <div class="y">1980<small>Музей</small></div>
+            <div class="t">
+              <h3>Открыт школьный музей</h3>
+              <p>Директором на 21 год стал Евгений Константинович Татауров, учитель биологии. В 2000 году выпускники посадили во дворе ивы, и он продолжает преподавать биологию.</p>
+            </div>
+          </div>
+
+          <div class="ev">
+            <div class="y">2006<small>IT-школа</small></div>
+            <div class="t">
+              <h3>Пилотная площадка по информатизации</h3>
+              <p>Школа стала областной «IT-школой». При директоре Н. И. Пузыревой газифицировали котельную, заасфальтировали двор, провели водопровод и освещение.</p>
+            </div>
+          </div>
+
+          <div class="ev">
+            <div class="y">2007–08<small>Новая школа</small></div>
+            <div class="t">
+              <h3>Новая столовая и победа в «Образовании-2008»</h3>
+              <p>В ноябре 2007 года открылась новая столовая. Программа школы победила в национальном проекте «Образование».</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="quote">
+          «И это преодолеем»
+          <small>Девиз школы с первого педсовета, 24 августа 1962 года</small>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ---------- Последние новости (превью) ----------
+         Каждая карточка ссылается на #news-<id>. Идентификаторы должны
+         совпадать с полем id в массиве NEWS внизу страницы. -->
+    <section class="pad" id="latest">
+      <div class="wrap">
+
+        <div class="head">
+          <div>
+            <span class="eyebrow">Новости</span>
+            <h2>Что происходит в школе</h2>
+          </div>
+          <p>Последние публикации школы. Нажмите на любую, чтобы прочитать целиком, не уходя с сайта.</p>
+        </div>
+
+        <div class="news">
+          <a class="card wide" href="#news-ms-app">
+            <time>12.08.2026 — 14.08.2026</time>
+            <h3>Школа переходит на «Госуслуги Моя школа»</h3>
+            <p>Платформа объединяет оценки, посещаемость, расписание, домашние задания, цифровую библиотеку и «Сферум». До 1 сентября родителям и ученикам нужна подтверждённая учётная запись в ЕСИА. Если ребёнку нет 14 лет, её создаёт родитель.</p>
+            <span class="go">Читать →</span>
+          </a>
+
+          <a class="card" href="#news-push-card">
+            <time>23.10.2026</time>
+            <h3>Пушкинская карта для молодёжи</h3>
+            <p>Ребята от 14 до 22 лет подают заявку на «Госуслугах» и регистрируются в приложении «Госуслуги. Культура».</p>
+            <span class="go">Читать →</span>
+          </a>
+
+          <a class="card" href="#news-videos">
+            <time>01.10.2026</time>
+            <h3>Серия видеороликов о безопасности</h3>
+            <p>Окна, лесные пожары, ребёнок дома один, эвакуация из многоэтажки, безопасный поход в лес.</p>
+            <span class="go">Читать →</span>
+          </a>
+
+          <a class="card" href="#news-olymp">
+            <time>22.09.2026</time>
+            <h3>Начало олимпиадного сезона</h3>
+            <p>Школа зовёт учеников участвовать в олимпиадах. К новости приложены информационные плакаты.</p>
+            <span class="go">Читать →</span>
+          </a>
+
+          <a class="card" href="#news-drone">
+            <time>Памятка</time>
+            <h3>Действия при ракетной или беспилотной опасности</h3>
+            <p>Инфографика с базовыми правилами самозащиты и письмо МБУ «Защита» с рекомендациями.</p>
+            <span class="go">Читать →</span>
+          </a>
+        </div>
+
+        <div class="btns btns--spaced">
+          <a class="btn" href="#news">Все новости →</a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ---------- Полезные ссылки ---------- -->
+    <section id="links">
+      <div class="wrap">
+
+        <div class="head">
+          <div>
+            <span class="eyebrow">Ресурсы</span>
+            <h2>Полезные ссылки</h2>
+          </div>
+          <p>Официальные порталы для учеников, родителей и выпускников. Остальные баннеры собраны на сайте школы.</p>
+        </div>
+
+        <div class="chips">
+          <a href="https://edu.gov.ru">Минпросвещения России</a>
+          <a href="https://obrnadzor.gov.ru">Рособрнадзор</a>
+          <a href="https://fipi.ru">ФИПИ</a>
+          <a href="https://www.gosuslugi.ru">Госуслуги</a>
+          <a href="https://minobrnauki.gov.ru">Минобрнауки</a>
+          <a href="https://cosm5school.ru">Все ссылки на сайте школы</a>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /#home -->
+
+
+  <!-- ======================================================================
+       СТРАНИЦА НОВОСТЕЙ
+       Изначально скрыта (hidden). Пустые контейнеры #filters и #alist
+       заполняет JS из массива NEWS.
+       ====================================================================== -->
+  <section id="newsview" hidden>
+
+    <div class="nhero">
+      <div class="wrap">
+        <span class="eyebrow">Новости</span>
+        <h1>Что происходит в школе</h1>
+        <p>Объявления для родителей, памятки по безопасности, олимпиады и всё важное из жизни школы. Читайте прямо здесь: нажмите на заголовок, и новость раскроется.</p>
+      </div>
+    </div>
+
+    <div class="wrap nbody">
+      <div class="filters" id="filters" role="group" aria-label="Фильтр новостей"></div>
+      <div class="alist" id="alist"></div>
+
+      <div class="nmore">
+        <p>Более старые публикации, документы и сведения об образовательной организации собраны на официальном сайте школы.</p>
+        <a class="btn" href="https://cosm5school.ru/novosti" target="_blank" rel="noopener">Архив новостей →</a>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ======================================================================
+       КОНТАКТЫ И ПОДВАЛ (видны всегда — и на главной, и в новостях)
+       ====================================================================== -->
+  <section id="contacts">
+    <div class="wrap">
+
+      <div class="cgrid">
+
+        <!-- Слева: телефон и реквизиты -->
+        <div>
+          <span class="eyebrow">Контакты</span>
+          <h2>Приходите в гости</h2>
+          <a class="big" href="tel:+78635457347">8 (86354) 5-73-47</a>
+
+          <div class="rows">
+            <div><span>Адрес</span>                           <b>346880, Ростовская область, г. Батайск, ул. Первомайское кольцо, 175</b></div>
+            <div><span>Директор</span>                        <b>Шуптиева Е. А.</b></div>
+            <div><span>Управление образования г. Батайска</span><b>8 (86354) 2-32-31</b></div>
+            <div><span>Официальный сайт</span>                <b>cosm5school.ru</b></div>
+          </div>
+        </div>
+
+        <!-- Справа: схематичная «карта» и кнопка маршрута в Яндекс.Картах -->
+        <div class="map">
+          <svg viewBox="0 0 400 200" aria-hidden="true">
+            <!-- Условные улицы и круг вокруг школы -->
+            <g fill="none" stroke="rgba(238,242,250,.25)" stroke-width="2">
+              <path d="M0 150C80 140 130 90 210 100S340 60 400 40"/>
+              <path d="M60 0C90 70 120 120 110 200"/>
+              <path d="M250 0C240 60 280 120 300 200"/>
+              <circle cx="200" cy="100" r="70" stroke-dasharray="3 7"/>
+            </g>
+            <!-- Красная метка школы -->
+            <circle cx="200" cy="100" r="14" fill="#cfe2ff"/>
+            <circle cx="200" cy="100" r="30" fill="none" stroke="#cfe2ff" stroke-opacity=".5" stroke-width="2"/>
+          </svg>
+
+          <div>
+            <b class="map-title">Первомайское кольцо, 175</b>
+            <p class="map-city">Батайск, Ростовская область</p>
+            <a class="btn" href="https://yandex.ru/maps/?text=%D0%91%D0%B0%D1%82%D0%B0%D0%B9%D1%81%D0%BA%2C%20%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE%2C%20175">Построить маршрут</a>
+          </div>
+        </div>
+
+      </div>
+
+      <footer>
+        <span>© МБОУ СОШ №5 им. Ю. А. Гагарина</span>
+        <span>Дизайн-концепт. Сведения взяты с официального сайта cosm5school.ru</span>
+        <a class="staff-link" href="admin.html" rel="nofollow">Вход для сотрудников</a>
+      </footer>
+
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       СКРИПТ
+       Содержание:
+         1. Звёздное небо (canvas в первом экране)
+         2. Данные новостей (массив NEWS — сюда добавлять новости)
+         3. Страница новостей: фильтры и список
+         4. «Роутер»: переключение главная ↔ новости по адресу после «#»
+         5. Режим для слабовидящих
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+
+      /* ======================================================================
+         1. ЗВЁЗДНОЕ НЕБО
+         Рисует мерцающие звёзды на <canvas id="stars">.
+         Если у пользователя включено «уменьшить движение» — рисует один кадр.
+         ====================================================================== */
+      function initStarfield() {
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const AREA_PER_STAR = 6000;        // одна звезда на 6000 px² площади
+        const GOLD_EVERY = 11;             // каждая 11-я звезда — золотая
+        const TWO_PI = Math.PI * 2;
+
+        let stars = [];
+        let width = 0;
+        let height = 0;
+
+        // Подогнать холст под размер блока и заново разбросать звёзды
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);   // не больше 2x, чтобы не тормозило
+
+          width  = canvas.width  = rect.width  * dpr;
+          height = canvas.height = rect.height * dpr;
+
+          const count = Math.round(rect.width * rect.height / AREA_PER_STAR);
+          stars = Array.from({ length: count }, () => ({
+            x:      Math.random() * width,
+            y:      Math.random() * height,
+            radius: (Math.random() * 1.4 + 0.3) * dpr,
+            phase:  Math.random() * TWO_PI,              // сдвиг мерцания, чтобы звёзды не мигали хором
+            speed:  Math.random() * 0.02 + 0.005
+          }));
+
+          draw(0);
+        }
+
+        // Нарисовать один кадр; time — время в мс от requestAnimationFrame
+        function draw(time) {
+          ctx.clearRect(0, 0, width, height);
+
+          stars.forEach((star, i) => {
+            const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(star.phase + time * star.speed * 0.06));
+            ctx.globalAlpha = twinkle;
+            ctx.fillStyle = i % GOLD_EVERY ? '#eef2fa' : '#cfe2ff';
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.radius, 0, TWO_PI);
+            ctx.fill();
+          });
+
+          ctx.globalAlpha = 1;
+        }
+
+        function loop(time) {
+          draw(time);
+          requestAnimationFrame(loop);
+        }
+
+        resize();
+        addEventListener('resize', resize);
+        if (!reduceMotion) requestAnimationFrame(loop);
+      }
+
+
+      /* ======================================================================
+         2. ДАННЫЕ НОВОСТЕЙ
+         Каждая новость — объект:
+           id    — латиницей, без пробелов; ссылка будет #news-<id>
+           when  — дата (или слово вроде «Памятка») — показывается слева
+           cat   — рубрика; из неё автоматически строятся кнопки-фильтры
+           title — заголовок
+           lead  — короткий анонс под заголовком
+           body  — полный текст в HTML (виден после раскрытия)
+         Новые новости добавляйте В НАЧАЛО массива — порядок = порядок на странице.
+         ====================================================================== */
+
+      // Общий адрес для файлов (картинки, PDF, видео) на сайте школы
+      const SITE = 'https://cosm5school.ru/images/files/';
+
+      // Пункт списка-кнопки в новости: <li><a>…</a></li>. cls = 'pdf' даёт значок документа
+      const linkItem = (href, text, cls = '') =>
+        `<li><a${cls ? ` class="${cls}"` : ''} href="${href}" target="_blank" rel="noopener">${text}</a></li>`;
+
+      // Ролики серии «Безопасность» (файл без расширения → подпись)
+      const SAFETY_VIDEOS = [
+        ['deti_u_okon_video-convertercom',        'Дети у окон: основные риски, рекомендации для родителей, меры профилактики'],
+        ['prirodnie_pozari',                      'Меры предосторожности во избежание лесного пожара'],
+        ['odin_doma_video-convertercom',          'Правила безопасного пребывания ребёнка одного дома'],
+        ['mnokokvartirniy_dom_video-convertercom','Правила эвакуации при пожаре в многоквартирном доме'],
+        ['LES_video-convertercom',                'Меры предосторожности перед походом в лес'],
+        ['registracia_tur_grup',                  'Меры предосторожности перед началом похода: возможные риски'],
+        ['sziganie_musora',                       'Сжигание мусора: риски, ограничения, безопасные альтернативы']
+      ];
+
+      const NEWS = [
+
+        {
+          id: 'push-card',
+          when: '23.10.2026',
+          cat: 'Молодёжи',
+          title: 'Пушкинская карта для молодёжи',
+          lead: 'Ребята от 14 до 22 лет могут оформить карту и ходить в театры, музеи и кино.',
+          body: `
+            <p>Батайчане от 14 до 22 лет могут воспользоваться «Пушкинской картой».</p>
+            <p>Первый шаг для получения карты: оставить заявку на портале «Госуслуги». Тем, у кого нет ни записи на «Госуслугах», ни банковских приложений, следует обратиться в любое отделение Почта Банка: там выпустят пластиковую карту с уникальным дизайном.</p>
+            <p>Далее нужно зарегистрироваться в мобильном приложении «Госуслуги. Культура» (для Android и iOS). В приложении можно посмотреть остаток средств на карте и афишу доступных мероприятий.</p>
+            <ul class="dl">
+              ${linkItem(SITE + 'videos/VTB_Pushkin_Card_OLV_30sec_9x16_260807_subs.mp4', 'Смотреть ролик о Пушкинской карте')}
+            </ul>`
+        },
+
+        {
+          id: 'videos',
+          when: '01.10.2026',
+          cat: 'Безопасность',
+          title: 'Серия видеороликов о безопасности',
+          lead: 'Окна, лесные пожары, ребёнок дома один, эвакуация из многоэтажки, поход в лес.',
+          body: `
+            <p>Подборка коротких видеороликов для родителей и детей. Рекомендуем посмотреть всей семьёй.</p>
+            <ul class="dl">
+              ${SAFETY_VIDEOS.map(([file, title]) => linkItem(`${SITE}videos/POZHAR/${file}.mp4`, title)).join('')}
+            </ul>`
+        },
+
+        {
+          id: 'olymp',
+          when: '22.09.2026',
+          cat: 'Образование',
+          title: 'Начало олимпиадного сезона',
+          lead: 'Время олимпиад: отличная возможность проверить знания и показать таланты.',
+          // onerror="this.remove()" — если картинка не загрузилась, она просто пропадает
+          body: `
+            <p><b>Начинается время олимпиад!</b> Это прекрасная возможность для проверки своих знаний и демонстрации талантов. Успейте принять участие!</p>
+            <img loading="lazy" alt="Информационный плакат об олимпиадах, страница 1" src="${SITE}documents/Олимпиады/ВСОШ2025/IMAGES/_2026_page-0001.jpg" onerror="this.remove()">
+            <img loading="lazy" alt="Информационный плакат об олимпиадах, страница 2" src="${SITE}documents/Олимпиады/ВСОШ2025/IMAGES/2026_page-0001.jpg" onerror="this.remove()">
+            <p><a href="https://cosm5school.ru/olimpiady-i-konkursy" target="_blank" rel="noopener">Раздел «Олимпиады и конкурсы» на сайте школы →</a></p>`
+        },
+
+        {
+          id: 'sobranie',
+          when: '09.09.2026',
+          cat: 'Родителям',
+          title: 'Важно: собрания для первоклассников',
+          lead: 'Собрание для первоклассников 28.08.2026 в 8:00 во дворе школы.',
+          body: `
+            <p><b>Уважаемые родители!</b> Собрание для первоклассников состоится 28.08.2026 в 8:00 во дворе школы.</p>
+            <p>Для будущих первоклассников собрание по подготовке к школе состоится с родителями 28.08.2026 в 18:00.</p>`
+        },
+
+        {
+          id: 'prep-ms',
+          when: '14.08.2026',
+          cat: 'Родителям',
+          title: 'Как подготовиться к работе с платформой «Госуслуги Моя школа»',
+          lead: 'До 1 сентября нужна подтверждённая учётная запись в ЕСИА у родителя и у ученика.',
+          body: `
+            <p>Родителям до 1 сентября для работы с сервисом требуется подтверждённая учётная запись в Единой системе идентификации и аутентификации (ЕСИА) на портале «Госуслуги», как для родителя, так и для ученика. Если у вас ещё нет учётной записи, зарегистрируйтесь и обязательно подтвердите её.</p>
+            <p>Учётную запись для ребёнка нужно создавать в связке с «Моя школа», а не как отдельную процедуру. Если ребёнку ещё нет 14 лет, учётную запись создаёт родитель в своём личном кабинете.</p>
+            <p>Просим регулярно обновлять сведения в профиле обучающегося при любых изменениях. Это нужно для корректной работы сервисов и своевременного получения уведомлений.</p>
+            <ul class="dl">
+              ${linkItem('https://www.gosuslugi.ru/help/faq/myschool_app/711242', 'Подробная инструкция на Госуслугах')}
+              ${linkItem('https://cosm5school.ru/tor-moya-shkola', 'Раздел ТОР «Моя школа» на сайте школы')}
+            </ul>`
+        },
+
+        {
+          id: 'ms-app',
+          when: '12.08.2026',
+          cat: 'Родителям',
+          title: 'Школа переходит на «Госуслуги Моя школа»',
+          lead: 'Наша школа в одном приложении: оценки, расписание, домашние задания, библиотека и «Сферум».',
+          body: `
+            <p><b>Наша школа – в одном приложении!</b> Учебный процесс становится ещё удобнее. Школа переходит на федеральное приложение «Госуслуги Моя школа». Теперь всё самое важное в едином пространстве.</p>
+            <ul>
+              <li><b>Всегда в курсе событий.</b> Оценки, посещаемость, расписание и домашние задания обновляются в реальном времени.</li>
+              <li><b>Готовые материалы для учёбы.</b> Встроена Универсальная библиотека цифрового образовательного контента (УБ ЦОК): тысячи уроков, видео и тестов.</li>
+              <li><b>Комфортное общение.</b> Интеграция с «Сферумом» помогает участвовать в онлайн-уроках, родительских собраниях и учебных чатах.</li>
+              <li><b>Надёжная защита данных.</b> Вход через Госуслуги (ЕСИА) гарантирует доступ только родителю и ребёнку; данные хранятся по государственным стандартам безопасности.</li>
+              <li><b>Удобно с любого устройства.</b> Приложение бесплатное, работает на смартфоне и компьютере.</li>
+            </ul>
+            <p>Переход на единую платформу делает обучение комфортнее и помогает педагогам сосредоточиться на главном: на обучении, а не на рутине.</p>`
+        },
+
+        {
+          id: 'ms-switch',
+          when: '11.08.2026',
+          cat: 'Родителям',
+          title: 'Переход на платформу «Госуслуги Моя школа» с 1 сентября',
+          lead: 'С 1 сентября 2026 года Ростовская область переходит на ТОР «Моя школа».',
+          body: `
+            <p>1 сентября 2026 года Ростовская область переходит на федеральный цифровой сервис ТОР «Моя школа». Он объединит все ключевые образовательные сервисы в одном месте.</p>
+            <p>Основным инструментом для контроля успеваемости, доступа к учебным материалам и связи с учителями станет приложение и веб-версия «Госуслуги Моя школа». Привычные функции (электронный журнал, расписание, домашние задания) сохранены, интерфейс остаётся понятным.</p>
+            <p>Просим родителей и обучающихся заранее установить мобильное приложение «Госуслуги Моя школа» из магазина приложений.</p>
+            <ul class="dl">
+              ${linkItem('https://www.gosuslugi.ru/help/faq/subcategory/education/myschool_app', 'Подробная информация на портале Госуслуг')}
+            </ul>`
+        },
+
+        {
+          id: 'drone',
+          when: 'Памятка',
+          cat: 'Безопасность',
+          title: 'Действия при ракетной или беспилотной опасности',
+          lead: 'Базовые правила самозащиты: инфографика и письмо МБУ «Защита».',
+          body: `
+            <p><b>Безопасность начинается с готовности.</b> В критической ситуации у нас есть всего несколько минут, чтобы принять правильное решение, поэтому базовые правила самозащиты должен знать каждый. Изучите и сохраните инфографику: простые шаги помогут защитить себя и близких при ракетной угрозе или атаке беспилотников.</p>
+            <ul class="dl">
+              ${linkItem(SITE + 'documents/doc/документы/MBU_ZAshz.pdf', 'Что делать при беспилотной или ракетной опасности (PDF)', 'pdf')}
+              ${linkItem(SITE + 'documents/doc/документы/pricazBPLA.pdf', 'Служебное письмо МБУ «Защита» (PDF)', 'pdf')}
+            </ul>`
+        },
+
+        {
+          id: 'scam',
+          when: 'Памятка',
+          cat: 'Безопасность',
+          title: 'Мошенники звонят — клади трубку!',
+          lead: 'Как распознать телефонного мошенника и что делать, если позвонили.',
+          body: `
+            <p>Телефонные мошенники становятся изобретательнее, но есть признаки, по которым их можно распознать.</p>
+            <h3>Признаки обмана</h3>
+            <ul>
+              <li><b>Давление на эмоции.</b> «Ваш родственник в беде», «С вашей карты списаны деньги», «Срочно оплатите штраф».</li>
+              <li><b>Срочность и запрет на раздумья.</b> «Нельзя никому говорить», «Действовать нужно прямо сейчас».</li>
+              <li><b>Просят личные данные.</b> Код из SMS, пароль от банка, данные карты. Банки и официальные службы такого не запрашивают.</li>
+              <li><b>Незнакомые номера и странные голоса</b> у «сотрудников банка, полиции или курьерской службы».</li>
+              <li><b>Слишком заманчивые предложения.</b> «Вы выиграли миллион», «Вам одобрена выплата».</li>
+            </ul>
+            <h3>Что делать</h3>
+            <ul>
+              <li>Спокойно положите трубку.</li>
+              <li>Перезвоните в банк или организацию по официальному номеру.</li>
+              <li>Не переходите по ссылкам из SMS и не вводите свои данные.</li>
+              <li>Расскажите родным и знакомым, чтобы они тоже были осторожны.</li>
+            </ul>
+            <p>Видеоролики, рекомендованные ЦРО:</p>
+            <ul class="dl">
+              ${linkItem(SITE + 'documents/doc/воспиталка/памятки/01.mp4', 'Мошенники, ролик 1')}
+              ${linkItem(SITE + 'documents/doc/воспиталка/памятки/03.mp4', 'Мошенники, ролик 2')}
+              ${linkItem(SITE + 'documents/doc/воспиталка/памятки/05.mp4', 'Мошенники, ролик 3')}
+            </ul>`
+        },
+
+        {
+          id: 'parents',
+          when: 'Памятка',
+          cat: 'Безопасность',
+          title: 'Об ответственности родителей за жизнь и здоровье детей',
+          lead: 'Оставлять детей без присмотра опасно и наказуемо, даже ненадолго.',
+          body: `
+            <p>Дети не умеют оценивать риски: они могут пораниться спичками, утюгом, бытовой химией, упасть из окна, обжечься или получить удар током. Ваша главная задача: создать безопасную среду, убрать всё опасное, научить правилам безопасности и не оставлять детей одних дома или на улице, особенно возле воды, огня, стройки или включённых приборов.</p>
+            <h3>Дома</h3>
+            <ul>
+              <li><b>Электроприборы:</b> убирайте утюги, фены, не оставляйте включёнными чайники. Научите не трогать розетки мокрыми руками.</li>
+              <li><b>Острые предметы:</b> спички, ножи, ножницы, бытовую химию, лекарства и мелкие предметы храните в недоступном месте.</li>
+              <li><b>Окна и балконы:</b> не оставляйте детей одних возле открытых окон. Москитная сетка не защищает от падения.</li>
+              <li><b>Вода:</b> не допускайте игр у ванны, раковины, включённых кранов.</li>
+            </ul>
+            <h3>На улице</h3>
+            <ul>
+              <li><b>Водоёмы:</b> никогда не оставляйте детей без присмотра у воды.</li>
+              <li><b>Стройки и опасные места:</b> не разрешайте играть возле котлованов, разрытых теплотрасс, строящихся объектов.</li>
+              <li><b>Огонь:</b> строго запретите игры со спичками и кострами.</li>
+            </ul>
+            <p>Неисполнение обязанностей по воспитанию и оставление ребёнка в опасной ситуации влечёт административную, а в ряде случаев и уголовную ответственность (ст. 125 УК РФ). Беду легче предотвратить, чем исправить.</p>`
+        }
+
+      ];
+
+
+      /* ======================================================================
+         3. СТРАНИЦА НОВОСТЕЙ: ФИЛЬТРЫ И СПИСОК
+         ====================================================================== */
+      const ALL = 'Все';                                   // название «пустого» фильтра
+      const CATEGORIES = [ALL, ...new Set(NEWS.map(n => n.cat))];   // рубрики берутся из самих новостей
+
+      const filtersBox = document.getElementById('filters');
+      const listBox = document.getElementById('alist');
+
+      let currentCategory = ALL;                           // выбранная рубрика
+
+      // Защита от «ломающих» символов в тексте, который вставляем в HTML
+      const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+      const esc = text => String(text).replace(/[&<>"]/g, ch => ESCAPES[ch]);
+
+      // Кнопки-рубрики (у выбранной aria-pressed="true" — её красит CSS)
+      function renderFilters() {
+        filtersBox.innerHTML = CATEGORIES.map(cat =>
+          `<button type="button" data-c="${esc(cat)}" aria-pressed="${cat === currentCategory}">${esc(cat)}</button>`
+        ).join('');
+      }
+
+      // Список новостей выбранной рубрики; каждая — раскрывающийся <details>
+      function renderList() {
+        const items = NEWS.filter(n => currentCategory === ALL || n.cat === currentCategory);
+
+        if (!items.length) {
+          listBox.innerHTML = '<p class="empty">В этой рубрике пока пусто.</p>';
+          return;
+        }
+
+        listBox.innerHTML = items.map(n => `
+          <details class="art" id="news-${esc(n.id)}" data-id="${esc(n.id)}">
+            <summary>
+              <span class="when">${esc(n.when)}<br><span class="tag">${esc(n.cat)}</span></span>
+              <span>
+                <h2>${esc(n.title)}</h2>
+                <p class="lead">${esc(n.lead)}</p>
+              </span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <div class="full">${n.body}</div>
+          </details>`
+        ).join('');
+      }
+
+      // Клик по рубрике → перерисовать фильтры и список
+      filtersBox.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+
+        currentCategory = button.getAttribute('data-c');
+        renderFilters();
+        renderList();
+      });
+
+      // Раскрыли новость → в адресе появляется #news-<id>, ссылкой можно поделиться.
+      // Событие toggle не «всплывает», поэтому слушаем его на стадии перехвата (true).
+      listBox.addEventListener('toggle', event => {
+        const details = event.target;
+        if (details.open && details.dataset && details.dataset.id) {
+          try { history.replaceState(null, '', '#news-' + details.dataset.id); } catch (_) { /* нет доступа к history — не страшно */ }
+        }
+      }, true);
+
+
+      /* ======================================================================
+         4. «РОУТЕР»: ГЛАВНАЯ ↔ НОВОСТИ
+         Смотрит на часть адреса после «#» и решает, что показать:
+           #news или #news-<id>  → страница новостей (и раскрыть нужную новость)
+           всё остальное         → главная (и прокрутить к якорю, если он есть)
+         ====================================================================== */
+      const homeView = document.getElementById('home');
+      const newsView = document.getElementById('newsview');
+
+      const TITLE_HOME = 'Школа №5 имени Гагарина';
+      const TITLE_NEWS = 'Новости — Школа №5 имени Гагарина';
+
+      function route(isFirstLoad) {
+        // 1. Прочитать хэш (decodeURIComponent может упасть на кривом адресе)
+        let hash = '';
+        try { hash = decodeURIComponent(location.hash || ''); } catch (_) { hash = location.hash || ''; }
+
+        // 2. Какую «страницу» показывать
+        const isNews = /^#news(-|$)/.test(hash);
+        homeView.hidden = isNews;
+        newsView.hidden = !isNews;
+        document.title = isNews ? TITLE_NEWS : TITLE_HOME;
+
+        // 3. Подсветить текущий пункт меню (на главной — только если мы в самом верху)
+        const currentNav = isNews ? 'news' : 'home';
+        const atTop = hash === '' || hash === '#top';
+
+        document.querySelectorAll('[data-nav]').forEach(link => {
+          const isCurrent = link.getAttribute('data-nav') === currentNav && (isNews || atTop);
+          if (isCurrent) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+
+        // 4. Найти элемент, к которому надо прокрутить
+        let target = null;
+
+        if (isNews) {
+          const id = hash.slice('#news-'.length);          // «#news» → '', «#news-scam» → 'scam'
+          if (id) {
+            let details = document.getElementById('news-' + id);
+
+            // Новость скрыта текущим фильтром → сбросить фильтр и поискать снова
+            if (!details && currentCategory !== ALL) {
+              currentCategory = ALL;
+              renderFilters();
+              renderList();
+              details = document.getElementById('news-' + id);
+            }
+
+            if (details) {
+              details.open = true;
+              target = details;
+            }
+          }
+        } else if (hash && hash !== '#top') {
+          try { target = document.querySelector(hash); } catch (_) { /* некорректный селектор */ }
+        }
+
+        // 5. Прокрутить: к найденному элементу или в начало страницы
+        if (target) {
+          target.scrollIntoView({ block: 'start' });
+        } else if (!isFirstLoad || isNews) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+
+      /* ======================================================================
+         5. РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ
+         Переключает класс .lv на <body>. Все цвета и размер шрифта для него
+         заданы в CSS (блок «body.lv» в разделе «Переменные»).
+         ====================================================================== */
+      function initLowVisionToggle() {
+        const button = document.getElementById('lv');
+
+        button.addEventListener('click', () => {
+          const isOn = document.body.classList.toggle('lv');
+          button.setAttribute('aria-pressed', isOn);
+          button.textContent = isOn ? 'Обычная версия' : '👁 Для слабовидящих';
+        });
+      }
+
+
+      /* ======================================================================
+         ЗАПУСК
+         ====================================================================== */
+      initStarfield();
+
+      renderFilters();
+      renderList();
+
+      addEventListener('hashchange', () => route(false));
+      route(true);
+
+      /* ======================================================================
+         ПОСТЫ ИЗ АДМИНКИ: файл posts.json рядом с index.html (см. admin.html)
+         ====================================================================== */
+      function loadPosts() {
+        fetch('posts.json?' + Date.now())
+          .then(r => r.ok ? r.json() : [])
+          .then(list => {
+            if (!Array.isArray(list) || !list.length) return;
+            const posts = list.filter(p => p && p.id && p.title).map(p => ({
+              id: String(p.id), cat: p.cat || 'Новости', when: p.when || '',
+              title: p.title, lead: p.lead || '', body: p.body || ''
+            }));
+            const ids = new Set(posts.map(p => p.id));
+            for (let i = NEWS.length - 1; i >= 0; i--) if (ids.has(NEWS[i].id)) NEWS.splice(i, 1);
+            NEWS.unshift(...posts);
+
+            CATEGORIES.splice(0, CATEGORIES.length, ALL, ...new Set(NEWS.map(n => n.cat)));
+            if (!CATEGORIES.includes(currentCategory)) currentCategory = ALL;
+            renderFilters();
+            renderList();
+
+            // Карточки на главной: новые — в начало, всего не больше пяти
+            const box = document.querySelector('#latest .news');
+            if (box) {
+              box.querySelectorAll('.wide').forEach(c => c.classList.remove('wide'));
+              posts.slice(0, 5).forEach((p, i) => {
+                const a = document.createElement('a');
+                a.className = i === 0 ? 'card wide' : 'card';
+                a.href = '#news-' + p.id;
+                a.innerHTML = `<time>${esc(p.when)}</time><h3>${esc(p.title)}</h3><p>${esc(p.lead)}</p><span class="go">Читать →</span>`;
+                box.insertBefore(a, box.children[i] || null);
+              });
+              while (box.children.length > 5) box.lastElementChild.remove();
+            }
+            route(true);
+          })
+          .catch(() => { /* posts.json нет — показываем только встроенные новости */ });
+      }
+      loadPosts();
+
+      initLowVisionToggle();
+
+    })();
+  </script>
+
+</body>
+</html>

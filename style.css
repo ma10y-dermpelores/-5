@@ -1,0 +1,1187 @@
+    /* ==========================================================================
+       ИДЕЯ ДИЗАЙНА
+       Плакат космической эры 1962 года: кобальт ночи, красный флаг, холодная
+       бумага. Дерзость — только в первом экране: орбита вокруг «5».
+
+       СОДЕРЖАНИЕ СТИЛЕЙ
+         1. Переменные (цвета, шрифты, режим для слабовидящих)
+         2. Базовые стили
+         3. Шапка и меню
+         4. Первый экран (#top)
+         5. Бегущая строка (.band)
+         6. Общие элементы секций (.pad, .head)
+         7. «О школе» (#about, .bento)
+         8. «История» (#history, .tl)
+         9. Последние новости на главной (#latest, .news)
+        10. Полезные ссылки (#links)
+        11. Страница новостей (#newsview)
+        12. Контакты и подвал (#contacts)
+       ========================================================================== */
+
+
+    /* ==========================================================================
+       1. ПЕРЕМЕННЫЕ
+       ========================================================================== */
+    :root {
+      /* Палитра */
+      --night:     #1f4a8a;   /* основной тёмно-синий */
+      --night-2:   #3a6db3;   /* светлее — для градиентов */
+      --paper:     #f4f8fd;   /* фон страницы */
+      --card:      #ffffff;   /* фон карточек */
+      --ink:       #0f2347;   /* цвет текста */
+      --mute:      #5a6b8c;   /* приглушённый текст */
+      --red:       #2f5f9e;   /* акцент: кнопки, даты, линии */
+      --gold:      #cfe2ff;   /* акцент на тёмном фоне */
+      --line:      #d6e2f3;   /* границы */
+
+      /* Цвета для тёмных секций */
+      --on-dark:      #eef2fa;
+      --on-dark-soft: #e3edfc;   /* основной текст на тёмном */
+      --on-dark-dim:  #d3e1f7;   /* подписи на тёмном */
+
+      /* RGB-тройки: нужны, чтобы писать rgba(var(--…-rgb), .3) */
+      --night-rgb:   31, 74, 138;
+      --on-dark-rgb: 238, 242, 250;
+      --gold-rgb:    207, 226, 255;
+
+      /* «Смысловые» переменные — именно их используют компоненты.
+         В режиме для слабовидящих переопределяются только они. */
+      --page-bg:    var(--paper);
+      --text:       var(--ink);
+      --section-bg: var(--night);     /* фон тёмной секции «История» */
+      --section-fg: var(--on-dark);
+      --card-bg:    var(--card);
+      --muted:      var(--mute);
+      --font-size:  17px;
+
+      /* Размеры */
+      --header-h:   68px;                         /* высота шапки */
+      --scroll-gap: calc(var(--header-h) + 16px); /* отступ при прокрутке к якорю */
+      --radius:     22px;                         /* скругление карточек */
+
+      /* Шрифты */
+      --display: "Unbounded", "Arial Black", sans-serif;
+      --body:    "Golos Text", "Segoe UI", Arial, sans-serif;
+    }
+
+    /* Режим для слабовидящих: чёрный фон, жёлтый акцент, крупнее текст.
+       Включается классом body.lv (см. кнопку #lv в шапке и JS внизу). */
+    body.lv {
+      --lv-accent:  #ffe600;
+      --page-bg:    #000;
+      --text:       #fff;
+      --section-bg: #000;
+      --section-fg: var(--lv-accent);
+      --card-bg:    #000;
+      --line:       var(--lv-accent);
+      --muted:      #fff;
+      --red:        var(--lv-accent);   /* красный акцент становится жёлтым */
+      --font-size:  21px;
+    }
+
+
+    /* ==========================================================================
+       2. БАЗОВЫЕ СТИЛИ
+       ========================================================================== */
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font: 400 var(--font-size)/1.6 var(--body);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      text-wrap: balance;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    a { color: inherit; }
+
+    /* Видимая рамка фокуса для навигации с клавиатуры */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Центрирующий контейнер: все секции вкладывают контент в .wrap */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Маленькая подпись над заголовком («О школе», «История»…) */
+    .eyebrow {
+      font: 600 .78rem/1 var(--body);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* На тёмных секциях подпись золотая */
+    .hero .eyebrow,
+    .nhero .eyebrow,
+    #history .eyebrow,
+    #contacts .eyebrow {
+      color: var(--gold);
+    }
+
+    /* Кнопки — используются в нескольких местах, поэтому лежат здесь */
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btns--spaced { margin-top: 28px; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font: 600 .95rem var(--body);
+      padding: 15px 26px;
+      border-radius: 99px;
+      background: var(--red);
+      color: #fff;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn.ghost {                      /* кнопка-контур */
+      background: none;
+      border: 1.5px solid rgba(var(--on-dark-rgb), .5);
+    }
+
+    body.lv .btn { color: #000; }
+    body.lv .btn.ghost {
+      color: var(--lv-accent);
+      border-color: var(--lv-accent);
+    }
+
+    /* Уважаем системную настройку «уменьшить движение» */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+
+    /* ==========================================================================
+       3. ШАПКА И МЕНЮ
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(var(--night-rgb), .92);
+      backdrop-filter: blur(10px);
+      color: var(--on-dark);
+    }
+    body.lv header {
+      background: #000;
+      border-bottom: 2px solid var(--lv-accent);
+    }
+
+    .bar {                            /* строка внутри шапки */
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: var(--header-h);
+    }
+
+    /* Логотип + название */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font: 600 .8rem/1.2 var(--display);
+    }
+    .logo img {
+      display: block;
+      height: 44px;
+      width: auto;
+    }
+    .logo span small {
+      display: block;
+      font: 400 .68rem var(--body);
+      opacity: .7;
+      letter-spacing: .04em;
+    }
+
+    /* Главное меню (на телефонах скрывается) */
+    nav {
+      margin-left: auto;
+      display: flex;
+      gap: 26px;
+    }
+    nav a {
+      text-decoration: none;
+      font-size: .92rem;
+      opacity: .85;
+    }
+    nav a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+    /* Текущий раздел (атрибут ставит JS в функции route) */
+    nav a[aria-current="page"] {
+      opacity: 1;
+      color: var(--gold);
+      box-shadow: 0 2px 0 var(--gold);
+    }
+
+    /* Кнопка «Новости» — заменяет меню на телефонах */
+    .mnews {
+      display: none;
+      margin-left: auto;
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    body.lv .mnews {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+    /* Кнопка «Для слабовидящих» */
+    .lvbtn {
+      border: 1px solid rgba(var(--on-dark-rgb), .45);
+      background: none;
+      color: inherit;
+      border-radius: 99px;
+      padding: 8px 14px;
+      font: 500 .82rem var(--body);
+      cursor: pointer;
+    }
+    .lvbtn:hover { background: rgba(255, 255, 255, .1); }
+
+    @media (max-width: 860px) {
+      nav     { display: none; }
+      .mnews  { display: inline-block; }
+      .lvbtn  { margin-left: 0; }
+    }
+
+
+    /* ==========================================================================
+       4. ПЕРВЫЙ ЭКРАН (#top)
+       ========================================================================== */
+    #top {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;               /* чтобы z-index:-1 у звёзд не «ушёл» под страницу */
+      background: radial-gradient(120% 90% at 78% 40%, var(--night-2), var(--night) 60%);
+      color: var(--on-dark);
+    }
+    body.lv #top { background: #000; }
+
+    /* Холст со звёздами растянут на весь блок и лежит под текстом */
+    #stars {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* Две колонки: слева текст, справа орбита */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 30px;
+      padding: 70px 20px 40px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin: 18px 0 22px;
+    }
+    .hero h1 em {                       /* «Юрия Гагарина» — золотым */
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero p.lead {
+      max-width: 34em;
+      font-size: 1.12rem;
+      opacity: .88;
+      margin: 0 0 30px;
+    }
+
+    /* Орбита: SVG с логотипом и двумя вращающимися «спутниками» */
+    .orbit {
+      position: relative;
+      width: min(100%, 500px);
+      justify-self: center;
+      aspect-ratio: 1;
+    }
+    .orbit svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .spin1 { transform-origin: 260px 260px; animation: spin 38s linear infinite; }
+    .spin2 { transform-origin: 260px 260px; animation: spin 70s linear infinite reverse; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Четыре цифры под заголовком */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 30px;
+      border-top: 1px solid rgba(var(--on-dark-rgb), .22);
+    }
+    .facts div { padding: 24px 18px 26px 0; }
+    .facts b {
+      display: block;
+      font: 800 clamp(1.5rem, 3vw, 2.3rem)/1 var(--display);
+      color: var(--gold);
+    }
+    .facts span {
+      display: block;
+      margin-top: 8px;
+      max-width: 16em;
+      font-size: .88rem;
+      opacity: .8;
+    }
+
+    @media (max-width: 860px) {
+      .hero  { grid-template-columns: 1fr; padding-top: 40px; }
+      .orbit { width: min(80%, 380px); order: -1; }   /* на телефоне орбита — сверху */
+      .facts { grid-template-columns: 1fr 1fr; }
+    }
+
+
+    /* ==========================================================================
+       5. БЕГУЩАЯ СТРОКА (.band)
+       ========================================================================== */
+    .band {
+      background: var(--red);
+      color: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 16px 0;
+      font: 800 clamp(1.1rem, 2.4vw, 1.8rem)/1 var(--display);
+    }
+    body.lv .band {
+      background: #000;
+      color: var(--lv-accent);
+      border-block: 2px solid var(--lv-accent);
+    }
+
+    /* Лента сдвигается на −50% и начинается заново. Поэтому в HTML
+       текст записан ДВАЖДЫ подряд — шов между кругами не виден. */
+    .band-track {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+    }
+    .band span { margin: 0 28px; }
+    .band i {
+      font-style: normal;
+      color: var(--gold);
+      margin: 0 6px;
+    }
+
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+
+    /* ==========================================================================
+       6. ОБЩИЕ ЭЛЕМЕНТЫ СЕКЦИЙ
+       ========================================================================== */
+    section.pad { padding: 96px 0; }
+
+    /* Шапка секции: слева заголовок, справа пояснение */
+    .head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 46px;
+    }
+    .head h2 {
+      font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      margin-top: 14px;
+    }
+    .head p {
+      margin: 0;
+      max-width: 32em;
+      color: var(--muted);
+    }
+
+    /* При переходе по якорю секция не прячется под липкой шапкой */
+    #home section,
+    #newsview .art { scroll-margin-top: var(--scroll-gap); }
+
+
+    /* ==========================================================================
+       7. «О ШКОЛЕ» (#about) — bento-сетка из 5 плиток
+       Сетка в 6 колонок:  [ t1 (3) ][ t2 (3) ]
+                           [ t3 (2) ][ t4 (2) ][ t5 (2) ]
+       ========================================================================== */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+      padding: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -22px rgba(var(--night-rgb), .45);
+    }
+    .tile h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+    .tile .num {                       /* крупная цифра/слово в углу плитки */
+      font: 800 3rem/1 var(--display);
+      color: var(--red);
+      margin-bottom: 24px;
+    }
+
+    /* Ширина плиток */
+    .t1 { grid-column: span 3; }
+    .t2 { grid-column: span 3; }
+    .t3, .t4, .t5 { grid-column: span 2; }
+
+    /* Первая плитка — тёмная, с золотым кругом в углу */
+    .t1 {
+      position: relative;
+      overflow: hidden;
+      background: var(--night);
+      color: var(--on-dark);
+      border-color: transparent;
+    }
+    .t1 p   { color: var(--on-dark-soft); }
+    .t1 .num { color: var(--gold); }
+    .t1::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--gold-rgb), .4);
+      box-shadow: 0 0 0 30px rgba(var(--gold-rgb), .07);
+    }
+    body.lv .t1 {
+      background: #000;
+      border: 2px solid var(--lv-accent);
+    }
+    body.lv .t1 p { color: #fff; }
+
+    @media (max-width: 860px) {
+      .head          { grid-template-columns: 1fr; }
+      .bento         { grid-template-columns: 1fr; }
+      .tile          { grid-column: auto !important; }
+      section.pad    { padding: 68px 0; }
+    }
+
+
+    /* ==========================================================================
+       8. «ИСТОРИЯ» (#history) — вертикальный таймлайн
+       Сетка события:  [ год (150px) ]│[ текст ]   — линия и точка рисуются
+       псевдоэлементами (.tl::before — линия, .ev::before — точка).
+       ========================================================================== */
+    #history {
+      background: var(--section-bg);
+      color: var(--section-fg);
+    }
+    #history .head p { color: var(--on-dark-dim); }
+    body.lv #history .head p { color: #fff; }
+
+    .tl {
+      position: relative;
+      display: grid;
+      gap: 0;
+    }
+    .tl::before {                      /* вертикальная линия */
+      content: "";
+      position: absolute;
+      left: 150px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(var(--gold), var(--red));
+    }
+
+    .ev {
+      position: relative;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      padding: 0 0 38px;
+    }
+    .ev::before {                      /* кружок на линии */
+      content: "";
+      position: absolute;
+      left: 143px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--night);
+      border: 3px solid var(--red);
+    }
+    .ev .y {                           /* год и подпись слева */
+      padding-right: 36px;
+      text-align: right;
+      font: 800 1.6rem/1 var(--display);
+      color: var(--gold);
+    }
+    .ev .y small {
+      display: block;
+      margin-top: 6px;
+      font: 500 .72rem var(--body);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--on-dark-dim);
+    }
+    .ev .t {                           /* текст события справа */
+      padding-left: 40px;
+      max-width: 46em;
+    }
+    .ev h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .ev p {
+      margin: 0;
+      color: var(--on-dark-soft);
+    }
+
+    body.lv .ev .y small,
+    body.lv .ev p        { color: #fff; }
+    body.lv .ev::before  { background: #000; }
+
+    /* Девиз школы под таймлайном */
+    .quote {
+      margin: 30px 0 0 190px;
+      padding: 26px 30px;
+      border-left: 4px solid var(--red);
+      border-radius: 0 18px 18px 0;
+      background: rgba(255, 255, 255, .06);
+      font: 600 clamp(1.1rem, 2vw, 1.5rem)/1.35 var(--display);
+    }
+    .quote small {
+      display: block;
+      margin-top: 10px;
+      font: 400 .85rem var(--body);
+      color: var(--on-dark-dim);
+    }
+
+    @media (max-width: 700px) {
+      .tl::before { left: 6px; }
+      .ev         { grid-template-columns: 1fr; padding-left: 32px; }
+      .ev::before { left: 0; }
+      .ev .y      { text-align: left; padding: 0 0 10px; }
+      .ev .t      { padding-left: 0; }
+      .quote      { margin-left: 0; }
+    }
+
+
+    /* ==========================================================================
+       9. ПОСЛЕДНИЕ НОВОСТИ НА ГЛАВНОЙ (#latest)
+       Карточки — это ссылки на #news-<id>, JS откроет нужную новость.
+       ========================================================================== */
+    .news {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 26px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: transform .25s, border-color .25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+    }
+    .card time {
+      font: 600 .78rem var(--body);
+      letter-spacing: .08em;
+      color: var(--red);
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .card .go {                        /* «Читать →» прижато к низу карточки */
+      margin-top: auto;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    /* Главная новость: тёмная и в два раза шире */
+    .card.wide {
+      grid-column: span 2;
+      background: var(--night);
+      color: var(--on-dark);
+      border-color: transparent;
+    }
+    .card.wide p    { color: var(--on-dark-soft); }
+    .card.wide time { color: var(--gold); }
+    body.lv .card.wide {
+      background: #000;
+      border: 2px solid var(--lv-accent);
+    }
+    body.lv .card.wide p { color: #fff; }
+
+    @media (max-width: 860px) {
+      .news       { grid-template-columns: 1fr; }
+      .card.wide  { grid-column: auto; }
+    }
+
+
+    /* ==========================================================================
+       10. ПОЛЕЗНЫЕ ССЫЛКИ (#links)
+       ========================================================================== */
+    #links { padding: 0 0 96px; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chips a {
+      padding: 12px 20px;
+      border: 1.5px solid var(--line);
+      border-radius: 99px;
+      background: var(--card-bg);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .95rem;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .chips a:hover {
+      background: var(--night);
+      color: #fff;
+      border-color: var(--night);
+    }
+    body.lv .chips a:hover {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+
+    /* ==========================================================================
+       11. СТРАНИЦА НОВОСТЕЙ (#newsview)
+       ========================================================================== */
+
+    /* Атрибут hidden должен побеждать любой display */
+    [hidden] { display: none !important; }
+
+    /* --- Заголовок страницы --- */
+    .nhero {
+      position: relative;
+      overflow: hidden;
+      padding: 60px 0 44px;
+      background: radial-gradient(120% 120% at 85% 0%, var(--night-2), var(--night) 65%);
+      color: var(--on-dark);
+    }
+    .nhero::after {                    /* декоративный золотой круг */
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -90px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--gold-rgb), .35);
+      box-shadow: 0 0 0 36px rgba(var(--gold-rgb), .06);
+    }
+    body.lv .nhero {
+      background: #000;
+      border-bottom: 2px solid var(--lv-accent);
+    }
+    .nhero h1 {
+      position: relative;
+      font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+      font-weight: 800;
+      margin: 16px 0 14px;
+    }
+    .nhero p {
+      position: relative;
+      max-width: 38em;
+      margin: 0;
+      opacity: .85;
+    }
+    .nbody { padding: 38px 0 90px; }
+
+    /* --- Кнопки-фильтры по рубрикам (рисует JS: renderFilters) --- */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 26px;
+    }
+    .filters button {
+      padding: 10px 18px;
+      border: 1.5px solid var(--line);
+      border-radius: 99px;
+      background: var(--card-bg);
+      color: var(--text);
+      font: 500 .93rem var(--body);
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .filters button:hover { border-color: var(--night); }
+    .filters button[aria-pressed="true"] {           /* выбранная рубрика */
+      background: var(--night);
+      color: #fff;
+      border-color: var(--night);
+    }
+    body.lv .filters button[aria-pressed="true"] {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+    /* --- Список новостей (рисует JS: renderList) ---
+       Каждая новость — <details>: summary всегда виден, .full раскрывается. */
+    .alist {
+      display: grid;
+      gap: 14px;
+    }
+    .art {
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: border-color .2s, box-shadow .25s;
+    }
+    .art:hover { border-color: var(--red); }
+    .art[open] {
+      border-color: var(--night);
+      box-shadow: 0 18px 40px -26px rgba(var(--night-rgb), .5);
+    }
+    body.lv .art[open] { border-color: var(--lv-accent); }
+
+    /* Свёрнутая часть: дата+рубрика | заголовок+анонс | стрелка */
+    .art summary {
+      display: grid;
+      grid-template-columns: 130px 1fr 28px;
+      gap: 18px;
+      align-items: start;
+      padding: 22px 26px;
+      list-style: none;
+      cursor: pointer;
+    }
+    .art summary::-webkit-details-marker { display: none; }   /* Safari: убрать родной треугольник */
+
+    .art .when {
+      padding-top: 4px;
+      font: 600 .8rem/1.3 var(--body);
+      letter-spacing: .08em;
+      color: var(--red);
+    }
+    .art .tag {                        /* плашка с названием рубрики */
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      font: 500 .72rem var(--body);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .art h2 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 6px;
+    }
+    .art .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Стрелка-шеврон: круг + уголок; при открытии переворачивается */
+    .art .chev {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      margin-top: 2px;
+      border: 1.5px solid var(--line);
+      border-radius: 50%;
+      transition: transform .25s, background .25s;
+    }
+    .art .chev::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .art[open] .chev {
+      transform: rotate(180deg);
+      background: var(--night);
+      color: #fff;
+      border-color: var(--night);
+    }
+    body.lv .art[open] .chev {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+    /* Раскрытая часть: полный текст новости.
+       Левый отступ 174px выравнивает текст по заголовку над ним. */
+    .art .full {
+      max-width: 52em;
+      padding: 0 26px 28px 174px;
+    }
+    .art .full p  { margin: 0 0 14px; }
+    .art .full ul { margin: 0 0 16px; padding-left: 1.2em; }
+    .art .full li { margin-bottom: 8px; }
+    .art .full h3 {
+      font: 600 1rem var(--display);
+      margin: 20px 0 10px;
+    }
+    .art .full img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 6px 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .art .full a {
+      color: var(--red);
+      font-weight: 500;
+      text-underline-offset: 3px;
+    }
+    body.lv .art .full a { color: var(--lv-accent); }
+
+    /* Список ссылок-кнопок внутри новости (ul.dl) */
+    .dl {
+      display: grid;
+      gap: 8px;
+      margin: 6px 0 4px;
+      padding: 0 !important;
+      list-style: none;
+    }
+    .dl a {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      color: var(--text) !important;
+      font-weight: 500 !important;
+      text-decoration: none !important;
+      transition: border-color .2s, background .2s;
+    }
+    .dl a:hover { border-color: var(--red); }
+    .dl a::before {                    /* значок слева: ▶ — видео/ссылка, ▤ — PDF */
+      content: "▶";
+      color: var(--red);
+      font-size: .8rem;
+    }
+    .dl a.pdf::before {
+      content: "▤";
+      font-size: 1rem;
+    }
+    body.lv .dl a::before { color: var(--lv-accent); }
+
+    /* Блок «Архив новостей» внизу */
+    .nmore {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 34px;
+      padding: 22px 26px;
+      border-radius: var(--radius);
+      background: var(--night);
+      color: var(--on-dark);
+    }
+    body.lv .nmore {
+      background: #000;
+      border: 2px solid var(--lv-accent);
+    }
+    .nmore p {
+      margin: 0;
+      max-width: 34em;
+      font-size: .95rem;
+      opacity: .88;
+    }
+    .nmore .btn {
+      background: var(--gold);
+      color: var(--night);
+    }
+    body.lv .nmore .btn {
+      background: var(--lv-accent);
+      color: #000;
+    }
+
+    /* Сообщение, если в рубрике нет новостей */
+    .empty {
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .art summary { grid-template-columns: 1fr 28px; gap: 10px 14px; padding: 18px; }
+      .art .when   { grid-column: 1 / -1; padding: 0; }
+      .art .full   { padding: 0 18px 22px; }
+      .nhero       { padding: 40px 0 32px; }
+    }
+
+
+    /* ==========================================================================
+       12. КОНТАКТЫ И ПОДВАЛ (#contacts)
+       ========================================================================== */
+    #contacts {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 0 60px;
+      background: var(--night);
+      color: var(--on-dark);
+    }
+    body.lv #contacts {
+      background: #000;
+      border-top: 2px solid var(--lv-accent);
+    }
+    #contacts::before {                /* декоративный круг справа сверху */
+      content: "";
+      position: absolute;
+      right: -180px;
+      top: -180px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--on-dark-rgb), .12);
+      box-shadow: 0 0 0 70px rgba(var(--on-dark-rgb), .04);
+    }
+    #contacts h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      margin: 14px 0 20px;
+    }
+
+    /* Две колонки: слева данные, справа «карта» */
+    .cgrid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+    }
+
+    /* Крупный телефон */
+    .big {
+      display: inline-block;
+      margin: 6px 0 24px;
+      font: 800 clamp(1.5rem, 3.4vw, 2.4rem)/1.15 var(--display);
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* Таблица «подпись — значение» */
+    .rows {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid rgba(var(--on-dark-rgb), .2);
+    }
+    .rows div {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(var(--on-dark-rgb), .2);
+    }
+    .rows span {
+      font-size: .9rem;
+      opacity: .7;
+    }
+    .rows b {
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Карточка-«карта»: схематичный SVG + адрес + кнопка маршрута */
+    .map {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+      padding: 28px;
+      border: 1px solid rgba(var(--on-dark-rgb), .18);
+      border-radius: 24px;
+      background: linear-gradient(160deg, var(--night-2), #0c1a55);
+    }
+    body.lv .map {
+      background: #000;
+      border: 2px solid var(--lv-accent);
+    }
+    .map svg {
+      width: 100%;
+      height: auto;
+    }
+    .map-title { font: 600 1rem var(--display); }
+    .map-city {
+      margin: 8px 0 18px;
+      font-size: .92rem;
+      opacity: .75;
+    }
+
+    /* Подвал */
+    footer {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(var(--on-dark-rgb), .2);
+      font-size: .85rem;
+      opacity: .75;
+    }
+
+    @media (max-width: 860px) {
+      .cgrid     { grid-template-columns: 1fr; }
+      #contacts  { padding-top: 68px; }
+    }
+
+    /* ==========================================================================
+       ЭКРАН ЗАГРУЗКИ (#preloader)
+       Закрывает страницу, пока всё грузится, затем плавно исчезает.
+       Минимальное время показа и аварийный таймер — в скрипте сразу под <body>.
+       ========================================================================== */
+    html.is-loading { overflow: hidden; }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 40%, var(--night-2), var(--night) 70%);
+      color: var(--on-dark);
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pl-inner {
+      display: grid;
+      justify-items: center;
+      gap: 22px;
+      padding: 20px;
+      text-align: center;
+    }
+    .pl-logo {
+      width: min(34vw, 160px);
+      height: auto;
+      animation: pl-pulse 1.8s ease-in-out infinite;
+    }
+    .pl-bar {
+      width: min(60vw, 220px);
+      height: 3px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: rgba(var(--on-dark-rgb), .18);
+    }
+    .pl-bar::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--gold);
+      animation: pl-slide 1.2s ease-in-out infinite;
+    }
+    .pl-text {
+      font: 600 .78rem/1 var(--body);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--on-dark-dim);
+    }
+
+    @keyframes pl-pulse {
+      0%, 100% { transform: scale(1);    opacity: .9; }
+      50%      { transform: scale(1.06); opacity: 1;  }
+    }
+    @keyframes pl-slide {
+      from { transform: translateX(-100%); }
+      to   { transform: translateX(250%);  }
+    }
+
+    /* ===== БАННЕР С ФОТО + СИНЯЯ ПОЛОСА ===== */
+    #top { background: #fff; color: var(--ink); }
+    body.lv #top { background: #000; }
+    .banner { padding-top: 22px; }
+    .banner img { display: block; width: 100%; height: auto; border-radius: 26px; }
+    .banner-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .topband {
+      position: relative; isolation: isolate; overflow: hidden; margin-top: 22px;
+      background: radial-gradient(120% 120% at 80% 0%, var(--night-2), var(--night) 65%);
+      color: var(--on-dark);
+    }
+    body.lv .topband { background: #000; }
+    .tb-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; padding: 38px 0 14px; }
+    .tb-row .lead { max-width: 40em; margin: 0; font-size: 1.12rem; opacity: .92; }
+    .topband .btn:not(.ghost), #history .btn:not(.ghost), #contacts .btn:not(.ghost) { background: #fff; color: var(--night); }
+    @media (max-width: 760px) {
+      .banner img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 88% 50%; }
+      .banner-h1 { position: static; width: auto; height: auto; clip: auto; white-space: normal;
+                   margin: 18px 0 0; font-size: 1.7rem; color: var(--night); }
+      body.lv .banner-h1 { color: var(--lv-accent); }
+    }
