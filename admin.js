@@ -39,6 +39,22 @@
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /** Рисует аватар: фото, если есть, иначе инициалы. */
+  function paintAvatar(el, user) {
+    if (user.photo) {
+      el.textContent = '';
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = user.photo;
+      el.append(img);
+    } else {
+      el.textContent = initials(user.name);
+    }
+  }
+  const avatarHtml = (u) => u.photo
+    ? `<span class="avatar"><img src="${esc(u.photo)}" alt=""></span>`
+    : `<span class="avatar">${esc(initials(u.name))}</span>`;
+
   const today = () => new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
   const initials = (name) => String(name).split(/\s+/).filter(Boolean).slice(0, 2)
@@ -80,7 +96,12 @@
     }
 
     let data = {};
-    try { data = await res.json(); } catch { /* ответ не JSON */ }
+    let raw = '';
+    let parsed = false;
+    try { raw = await res.text(); data = JSON.parse(raw); parsed = true; } catch { /* ответ не JSON */ }
+    if (res.ok && (!parsed || data === null || typeof data !== 'object' || Array.isArray(data))) {
+      throw new Error('Сервер ответил не так, как ожидалось: ' + raw.replace(/<[^>]*>/g, ' ').trim().slice(0, 160));
+    }
 
     if (!res.ok) {
       // Сессия закончилась, пока человек работал — возвращаем на экран входа
@@ -114,11 +135,13 @@
 
     $('#who-name').textContent = me.name;
     $('#who-role').textContent = ROLE_NAME[me.role];
-    $('#who-avatar').textContent = initials(me.name);
+    paintAvatar($('#who-avatar'), me);
+    paintAvatar($('#pf-avatar'), me);
+    $('#pf-photo-remove').hidden = !me.photo;
     $$('[data-director]').forEach((el) => { el.hidden = me.role !== 'director'; });
     $('#default-pw').hidden = !me.default_pw;
 
-    $('#pf-name').textContent = me.name;
+    fillNameForm(me);
     $('#pf-login').textContent = me.login;
     $('#pf-role').textContent = ROLE_NAME[me.role];
     $('#posts-sub').textContent = me.role === 'director'
@@ -169,7 +192,12 @@
     if (name === 'staff' && state.me.role !== 'director') name = 'posts';
     ['posts', 'staff', 'profile'].forEach((v) => { $('#view-' + v).hidden = v !== name; });
     $$('#menu button').forEach((b) => b.classList.toggle('is-active', b.dataset.view === name));
-    if (name === 'staff') attempt(loadUsers);
+    if (name === 'staff') {
+      // Ошибку показываем прямо в разделе, а не только всплывающей подсказкой
+      loadUsers().catch((err) => {
+        $('#staff').innerHTML = '<p class="error">Не удалось загрузить сотрудников: ' + esc(err.message) + '</p>';
+      });
+    }
   }
 
   $('#menu').addEventListener('click', (e) => {
@@ -448,7 +476,7 @@
       const self = u.login === state.me.login;
       return `
         <article class="person${u.active ? '' : ' is-off'}">
-          <span class="avatar">${esc(initials(u.name))}</span>
+          ${avatarHtml(u)}
           <div>
             <b>${esc(u.name)}</b>${self ? ' <span class="muted">(это вы)</span>' : ''}
             <div class="person-meta">
@@ -569,6 +597,154 @@
       err.textContent = ex.message;
     }
   });
+
+
+/** ФИО: поля Фамилия / Имя / Отчество. Если части не сохранены, делим имя по пробелам. */
+  function fillNameForm(me) {
+    let { last, first, middle } = me;
+    if (!last && !first) {
+      const w = String(me.name || '').split(/\s+/).filter(Boolean);
+      [last, first, middle] = [w[0] || '', w[1] || '', w.slice(2).join(' ')];
+    }
+    $('#nm-last').value = last || '';
+    $('#nm-first').value = first || '';
+    $('#nm-middle').value = middle || '';
+  }
+
+  $('#name-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('#nm-error');
+    err.textContent = '';
+    try {
+      const { user } = await api('profile_update', {
+        last: $('#nm-last').value, first: $('#nm-first').value, middle: $('#nm-middle').value,
+      });
+      state.me = user;
+      $('#who-name').textContent = user.name;
+      paintAvatar($('#who-avatar'), user);
+      paintAvatar($('#pf-avatar'), user);
+      fillNameForm(user);
+      toast('Данные сохранены');
+    } catch (ex) {
+      err.textContent = ex.message;
+    }
+  });
+
+/** Фото профиля: загружаем файл, затем сохраняем путь у сотрудника. */
+  function applyPhoto(user) {
+    state.me = user;
+    paintAvatar($('#who-avatar'), user);
+    paintAvatar($('#pf-avatar'), user);
+    $('#pf-photo-remove').hidden = !user.photo;
+  }
+
+  $('#pf-photo').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    attempt(async () => {
+      try {
+        const form = new FormData();
+        form.append('file', file);
+        const { url } = await api('upload', form);
+        applyPhoto((await api('profile_photo', { photo: url })).user);
+        toast('Фото обновлено');
+      } finally {
+        e.target.value = '';
+      }
+    });
+  });
+
+  $('#pf-photo-remove').addEventListener('click', () => attempt(async () => {
+    applyPhoto((await api('profile_photo', { photo: '' })).user);
+    toast('Фото убрано');
+  }));
+
+
+  /* ========================================================================
+     9. ОКОШКО ПРОФИЛЯ (клик по карточке сотрудника внизу колонки)
+     ======================================================================== */
+  const WP = { btn: $('#who-btn'), pop: $('#who-pop') };
+
+  const plural = (n, one, few, many) => {
+    const m = n % 100, d = n % 10;
+    return (m > 10 && m < 15) ? many : d === 1 ? one : (d >= 2 && d <= 4) ? few : many;
+  };
+
+  /** Ставит окошко над карточкой; если сверху не помещается — под ней. */
+  function placePop() {
+    const r = WP.btn.getBoundingClientRect();
+    const w = WP.pop.offsetWidth, h = WP.pop.offsetHeight, gap = 10, m = 12;
+    const left = Math.min(Math.max(m, r.left), Math.max(m, innerWidth - w - m));
+    let top = r.top - h - gap;
+    if (top < m) top = Math.min(r.bottom + gap, innerHeight - h - m);
+    WP.pop.style.left = left + 'px';
+    WP.pop.style.top = Math.max(m, top) + 'px';
+  }
+
+  function closePop(returnFocus = false) {
+    if (WP.pop.hidden) return;
+    WP.pop.hidden = true;
+    WP.btn.setAttribute('aria-expanded', 'false');
+    if (returnFocus) WP.btn.focus();
+  }
+
+  async function openPop() {
+    const me = state.me;
+    if (!me) return;
+    const isDirector = me.role === 'director';
+
+    paintAvatar($('#wp-avatar'), me);
+    $('#wp-name').textContent = me.name;
+    $('#wp-role').textContent = ROLE_NAME[me.role];
+    $('#wp-login').textContent = me.login;
+    $('#wp-created').textContent = me.created || '—';
+    $('#wp-alert').hidden = !me.default_pw;
+
+    const pub = state.posts.filter((p) => p.status === 'pub').length;
+    const draft = state.posts.length - pub;
+    $('#wp-posts-l').textContent = isDirector ? 'Посты школы' : 'Мои посты';
+    $('#wp-posts').textContent = state.posts.length
+      ? `${pub} на сайте · ${draft} ${plural(draft, 'черновик', 'черновика', 'черновиков')}`
+      : 'пока нет';
+    $('#wp-staff').textContent = '…';
+
+    WP.pop.hidden = false;
+    WP.btn.setAttribute('aria-expanded', 'true');
+    placePop();
+
+    // Число сотрудников знает только сервер, и только директору
+    if (isDirector) {
+      try {
+        state.users = (await api('users')).users;
+        const on = state.users.filter((u) => u.active).length;
+        $('#wp-staff').textContent = `${state.users.length}, доступ открыт у ${on}`;
+      } catch {
+        $('#wp-staff').textContent = '—';
+      }
+      if (!WP.pop.hidden) placePop();
+    }
+  }
+
+  WP.btn.addEventListener('click', () => (WP.pop.hidden ? openPop() : closePop()));
+
+  WP.pop.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-wp]');
+    if (!b) return;
+    const what = b.dataset.wp;
+    closePop();
+    if (what === 'logout') { $('#logout').click(); return; }
+    if (what === 'staff') { setView('staff'); return; }
+    setView('profile');                              // «profile» и «password»
+    const target = what === 'password' ? $('#pass-form') : $('#view-profile');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (what === 'password') setTimeout(() => $('#pw-old').focus({ preventScroll: true }), 250);
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (!WP.pop.hidden && !WP.pop.contains(e.target) && !WP.btn.contains(e.target)) closePop();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(true); });
+  addEventListener('resize', () => closePop());
 
 
   /* ========================================================================

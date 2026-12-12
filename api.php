@@ -6,10 +6,13 @@
  *   · вход по логину и паролю, роли «Директор» и «Учитель»;
  *   · директор добавляет, отключает и удаляет сотрудников;
  *   · посты: создать, изменить, опубликовать, снять с публикации, удалить;
- *   · загрузка фотографий.
+ *   · загрузка фотографий;
+ *   · страница «История школы» (только директор): разделы, порядок, фото.
  *
  * Где лежат данные (всё в папке data/, которая вынесена в Docker-том):
  *   data/posts.json          — ТОЛЬКО опубликованные посты, их читает сайт
+ *   data/history.json        — страница «История»: видимые разделы, их читает сайт
+ *   data/private/history.json — все разделы «Истории», включая скрытые
  *   data/uploads/            — фотографии
  *   data/private/users.json  — сотрудники и хэши паролей (закрыто от интернета)
  *   data/private/posts.json  — все посты, включая черновики (закрыто от интернета)
@@ -21,6 +24,38 @@
 declare(strict_types=1);
 
 date_default_timezone_set('Europe/Moscow');
+
+/* ==========================================================================
+   Запасные версии функций mbstring.
+   В PHP, поставленном на Windows без настройки (php.ini), это расширение
+   выключено, и без этих функций вход в админку падал бы с ошибкой 500.
+   ========================================================================== */
+if (!function_exists('mb_strlen')) {
+    function mb_strlen(string $s): int
+    {
+        $n = preg_match_all('/./su', $s);
+        return $n === false ? strlen($s) : $n;
+    }
+}
+if (!function_exists('mb_substr')) {
+    function mb_substr(string $s, int $start, ?int $length = null): string
+    {
+        $chars = preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY);
+        if ($chars === false) $chars = str_split($s);
+        return implode('', array_slice($chars, $start, $length));
+    }
+}
+if (!function_exists('mb_strtolower')) {
+    function mb_strtolower(string $s): string
+    {
+        // Латиница — стандартным способом, кириллица — по таблице
+        return strtr(strtolower($s), [
+            'А'=>'а','Б'=>'б','В'=>'в','Г'=>'г','Д'=>'д','Е'=>'е','Ё'=>'ё','Ж'=>'ж','З'=>'з','И'=>'и','Й'=>'й',
+            'К'=>'к','Л'=>'л','М'=>'м','Н'=>'н','О'=>'о','П'=>'п','Р'=>'р','С'=>'с','Т'=>'т','У'=>'у','Ф'=>'ф',
+            'Х'=>'х','Ц'=>'ц','Ч'=>'ч','Ш'=>'ш','Щ'=>'щ','Ъ'=>'ъ','Ы'=>'ы','Ь'=>'ь','Э'=>'э','Ю'=>'ю','Я'=>'я',
+        ]);
+    }
+}
 
 /* ==========================================================================
    Настройки
@@ -42,11 +77,16 @@ ini_set('session.gc_maxlifetime', '28800'); // 8 часов
 session_set_cookie_params([
     'httponly' => true,
     'samesite' => 'Strict',
-    'secure'   => !empty($_SERVER['HTTPS']),
+    'secure'   => !empty($_SERVER['HTTPS']) || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https',
 ]);
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+ini_set('display_errors', '0');   // предупреждения PHP не должны попадать в ответ и ломать JSON
+ini_set('log_errors', '1');
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
 
 /** Ошибка, текст которой безопасно показать пользователю. */
 class ApiError extends Exception
@@ -109,7 +149,14 @@ function dispatch(string $action, array $in): array
         'post_status'     => post_status($me, $in),
         'post_delete'     => post_delete($me, $in),
         'upload'          => upload_image(),
+        'history'         => require_director($me) ?? history_get(),
+        'history_meta'    => require_director($me) ?? history_meta($in),
+        'history_save'    => require_director($me) ?? history_save($in),
+        'history_move'    => require_director($me) ?? history_move($in),
+        'history_delete'  => require_director($me) ?? history_delete($in),
         'password'        => password_change($me, $in),
+        'profile_photo'   => profile_photo($me, $in),
+        'profile_update'  => profile_update($me, $in),
         'users'           => require_director($me) ?? users_list(),
         'user_create'     => require_director($me) ?? user_create($in),
         'user_update'     => require_director($me) ?? user_update($me, $in),
@@ -190,7 +237,12 @@ function users(): array
     $file = $PRIVATE . '/users.json';
     if (!is_file($file)) {
         // Первый запуск: создаём директора
-        $pass = getenv('ADMIN_PASSWORD') ?: 'gagarin5';
+        // Пароль по умолчанию больше не существует: берём ADMIN_PASSWORD или создаём случайный
+        $pass = getenv('ADMIN_PASSWORD') ?: '';
+        if ($pass === '' || is_weak_password($pass, 'director')) {
+            $pass = bin2hex(random_bytes(8));
+            error_log('[school-api] Первый запуск. Временный пароль директора (логин director): ' . $pass);
+        }
         $list = [[
             'login'      => 'director',
             'name'       => 'Директор',
@@ -225,9 +277,13 @@ function public_user(array $u): array
         'login'      => $u['login'],
         'name'       => $u['name'],
         'role'       => $u['role'],
-        'active'     => (bool)$u['active'],
+        'active'     => (bool)($u['active'] ?? false),
         'default_pw' => !empty($u['default_pw']),
         'created'    => $u['created'] ?? '',
+        'photo'      => valid_img((string)($u['photo'] ?? '')),
+        'last'       => (string)($u['last'] ?? ''),
+        'first'      => (string)($u['first'] ?? ''),
+        'middle'     => (string)($u['middle'] ?? ''),
     ];
 }
 
@@ -245,8 +301,18 @@ function current_user(bool $required): ?array
     return null;
 }
 
-function check_password_rules(string $pass): void
+/** Слишком простые пароли, а также пароль, совпадающий с логином. */
+function is_weak_password(string $pass, string $login = ''): bool
 {
+    $bad = ['gagarin5', 'password', 'qwerty123', '12345678', '123456789', '1234567890', 'admin123', 'school123'];
+    return in_array(strtolower($pass), $bad, true) || ($login !== '' && strtolower($pass) === strtolower($login));
+}
+
+function check_password_rules(string $pass, string $login = ''): void
+{
+    if (is_weak_password($pass, $login)) {
+        throw new ApiError('Слишком простой пароль. Придумайте другой');
+    }
     if (mb_strlen($pass) < MIN_PASSWORD) {
         throw new ApiError('Пароль должен быть не короче ' . MIN_PASSWORD . ' символов');
     }
@@ -287,7 +353,13 @@ function do_login(array $in): array
     if (!password_verify($pass, $hash) || $i === null) {
         $mine[] = $now;
         $all[$ip] = $mine;
+        // Чистим старые записи, чтобы файл не рос
+        foreach ($all as $k => $times) {
+            $all[$k] = array_values(array_filter((array)$times, fn($t) => $t > $now - LOGIN_WINDOW));
+            if (!$all[$k]) unset($all[$k]);
+        }
         write_json($file, $all);
+        usleep(400000);   // замедляем перебор паролей
         throw new ApiError('Неверный логин или пароль', 401);
     }
     if (!$list[$i]['active']) {
@@ -309,7 +381,7 @@ function users_list(): array
     $out = [];
     foreach (users() as $u) {
         $row = public_user($u);
-        $row['posts'] = count(array_filter($posts, fn($p) => $p['author'] === $u['login']));
+        $row['posts'] = count(array_filter($posts, fn($p) => ($p['author'] ?? '') === $u['login']));
         $out[] = $row;
     }
     return ['users' => $out];
@@ -323,7 +395,7 @@ function user_create(array $in): array
     $pass  = (string)($in['password'] ?? '');
 
     if ($name === '') throw new ApiError('Укажите имя сотрудника');
-    check_password_rules($pass);
+    check_password_rules($pass, $login);
 
     $list = users();
     if (find_user($list, $login) !== null) throw new ApiError('Такой логин уже занят');
@@ -354,6 +426,7 @@ function user_update(array $me, array $in): array
         $name = clean($in['name'], 80);
         if ($name === '') throw new ApiError('Укажите имя сотрудника');
         $list[$i]['name'] = $name;
+        unset($list[$i]['last'], $list[$i]['first'], $list[$i]['middle']);  // ФИО по частям устарело
     }
     // Себе нельзя менять роль и закрывать доступ — иначе в системе не останется директора
     if (isset($in['role']) && in_array($in['role'], ROLES, true)) {
@@ -365,7 +438,7 @@ function user_update(array $me, array $in): array
         $list[$i]['active'] = (bool)$in['active'];
     }
     if (!empty($in['password'])) {
-        check_password_rules((string)$in['password']);
+        check_password_rules((string)$in['password'], $login);
         $list[$i]['hash'] = password_hash((string)$in['password'], PASSWORD_DEFAULT);
         $list[$i]['default_pw'] = false;
     }
@@ -392,7 +465,7 @@ function password_change(array $me, array $in): array
     if (!password_verify((string)($in['old'] ?? ''), $me['hash'])) {
         throw new ApiError('Текущий пароль указан неверно');
     }
-    check_password_rules((string)($in['new'] ?? ''));
+    check_password_rules((string)($in['new'] ?? ''), $me['login']);
 
     $list = users();
     $i = find_user($list, $me['login']);
@@ -400,6 +473,53 @@ function password_change(array $me, array $in): array
     $list[$i]['default_pw'] = false;
     save_users($list);
     return ['ok' => true];
+}
+
+/** Меняет ФИО в своём профиле. */
+function profile_update(array $me, array $in): array
+{
+    $last   = clean($in['last'] ?? '', 40);
+    $first  = clean($in['first'] ?? '', 40);
+    $middle = clean($in['middle'] ?? '', 40);
+    if ($first === '') throw new ApiError('Укажите имя');
+    if ($last === '')  throw new ApiError('Укажите фамилию');
+
+    $list = users();
+    $i = find_user($list, $me['login']);
+    if ($i === null) throw new ApiError('Сотрудник не найден', 404);
+
+    $list[$i]['last']   = $last;
+    $list[$i]['first']  = $first;
+    $list[$i]['middle'] = $middle;
+    $list[$i]['name']   = trim("$last $first $middle");
+    save_users($list);
+    return ['ok' => true, 'user' => public_user($list[$i])];
+}
+
+/** Ставит или убирает фото профиля. photo — путь после загрузки ('upload') или пустая строка. */
+function profile_photo(array $me, array $in): array
+{
+    $new = (string)($in['photo'] ?? '');
+    if ($new !== '' && valid_img($new) === '') throw new ApiError('Некорректное фото');
+    if ($new !== '' && !is_file(__DIR__ . '/' . $new)) throw new ApiError('Фото не найдено, загрузите его заново');
+
+    $list = users();
+    $i = find_user($list, $me['login']);
+    if ($i === null) throw new ApiError('Сотрудник не найден', 404);
+
+    $old = valid_img((string)($list[$i]['photo'] ?? ''));
+    $list[$i]['photo'] = $new;
+    save_users($list);
+
+    // Старый файл удаляем, если им больше никто не пользуется (ни сотрудники, ни посты)
+    if ($old !== '' && $old !== $new) {
+        $used = false;
+        foreach ($list as $u) if (($u['photo'] ?? '') === $old) $used = true;
+        foreach (load_posts() as $p) if (($p['img'] ?? '') === $old) $used = true;
+        if (history_uses_image($old)) $used = true;
+        if (!$used) @unlink(__DIR__ . '/' . $old);
+    }
+    return ['ok' => true, 'user' => public_user($list[$i])];
 }
 
 /* ==========================================================================
@@ -603,6 +723,177 @@ function post_delete(array $me, array $in): array
 }
 
 /* ==========================================================================
+   История школы (страница istoriya.html)
+   Данные: { meta: {title, intro, quote, quote_note},
+             sections: [ {id, year, title, text, img, show} ] }
+     text — то, что набрал директор (с «## » и «- »); для сайта из него
+            собирается безопасный HTML (поле body в публичном файле).
+     show — false: раздел скрыт с сайта, но остаётся в админке.
+   Порядок разделов в массиве = порядок на сайте.
+   ========================================================================== */
+
+function load_history(): array
+{
+    global $PRIVATE, $DATA;
+    $file = $PRIVATE . '/history.json';
+    // Пока директор ничего не менял, берём исходный data/history.json
+    $d = is_file($file) ? read_json($file) : read_json($DATA . '/history.json');
+
+    $m = is_array($d['meta'] ?? null) ? $d['meta'] : [];
+    $meta = [
+        'title'      => clean($m['title'] ?? '', 120) ?: 'История школы',
+        'intro'      => clean($m['intro'] ?? '', 2000),
+        'quote'      => clean($m['quote'] ?? '', 160),
+        'quote_note' => clean($m['quote_note'] ?? '', 200),
+    ];
+
+    $sections = [];
+    foreach (is_array($d['sections'] ?? null) ? $d['sections'] : [] as $s) {
+        if (!is_array($s) || empty($s['id']) || empty($s['title'])) continue;
+        $text = (string)($s['text'] ?? '');
+        if ($text === '' && !empty($s['body'])) {
+            $text = trim(strip_tags(str_replace(['</p>', '</h3>', '</li>'], "\n\n", (string)$s['body'])));
+        }
+        $sections[] = [
+            'id'    => preg_replace('/[^\w-]/', '', (string)$s['id']),
+            'year'  => clean($s['year'] ?? '', 30),
+            'title' => clean($s['title'], 200),
+            'text'  => $text,
+            'img'   => valid_img((string)($s['img'] ?? '')),
+            'show'  => ($s['show'] ?? true) !== false,
+            'group' => ($s['group'] ?? '') === 'pages' ? 'pages' : 'history',   // history — таймлайн, pages — «Разделы школы»
+            'link'  => valid_link((string)($s['link'] ?? '')),
+        ];
+    }
+    return ['meta' => $meta, 'sections' => $sections];
+}
+
+/** Сохраняет все разделы и пересобирает публичный файл для сайта. */
+function save_history(array $h): void
+{
+    global $PRIVATE, $DATA;
+    $h['sections'] = array_values($h['sections']);
+    write_json($PRIVATE . '/history.json', $h);
+
+    $public = [];
+    foreach ($h['sections'] as $s) {
+        if (!$s['show']) continue;
+        $public[] = [
+            'id'    => $s['id'],
+            'year'  => $s['year'],
+            'title' => $s['title'],
+            'body'  => text_to_html($s['text']),
+            'img'   => $s['img'],
+            'group' => $s['group'],
+            'link'  => $s['link'],
+        ];
+    }
+    write_json($DATA . '/history.json', ['meta' => $h['meta'], 'sections' => $public]);
+}
+
+/** Ссылку принимаем только http(s) — никаких javascript: и прочего. */
+function valid_link(string $url): string
+{
+    $url = trim($url);
+    return preg_match('#^https?://[^\s"<>]{1,300}$#i', $url) ? $url : '';
+}
+
+function find_section(array $h, string $id): ?int
+{
+    foreach ($h['sections'] as $i => $s) if ($s['id'] === $id) return $i;
+    return null;
+}
+
+/** Используется ли фото в разделах «Истории» (чтобы не удалить нужный файл). */
+function history_uses_image(string $img): bool
+{
+    foreach (load_history()['sections'] as $s) if ($s['img'] === $img) return true;
+    return false;
+}
+
+function history_get(): array
+{
+    return ['history' => load_history()];
+}
+
+function history_meta(array $in): array
+{
+    $h = load_history();
+    $title = clean($in['title'] ?? '', 120);
+    if ($title === '') throw new ApiError('Введите заголовок страницы');
+    $h['meta'] = [
+        'title'      => $title,
+        'intro'      => clean($in['intro'] ?? '', 2000),
+        'quote'      => clean($in['quote'] ?? '', 160),
+        'quote_note' => clean($in['quote_note'] ?? '', 200),
+    ];
+    save_history($h);
+    return ['ok' => true];
+}
+
+function history_save(array $in): array
+{
+    $title = clean($in['title'] ?? '', 200);
+    if ($title === '') throw new ApiError('Введите заголовок раздела');
+
+    $h   = load_history();
+    $id  = preg_replace('/[^\w-]/', '', (string)($in['id'] ?? ''));
+    $i   = $id !== '' ? find_section($h, $id) : null;
+    $old = $i !== null ? $h['sections'][$i] : null;
+    if (!$old) $id = 'h' . date('ymdHis') . bin2hex(random_bytes(2));
+
+    $sec = [
+        'id'    => $id,
+        'year'  => clean($in['year'] ?? '', 30),
+        'title' => $title,
+        'text'  => mb_substr(str_replace("\r", '', (string)($in['text'] ?? '')), 0, 30000),
+        'img'   => valid_img((string)($in['img'] ?? '')),
+        'show'  => !array_key_exists('show', $in) || (bool)$in['show'],
+        'group' => ($in['group'] ?? '') === 'pages' ? 'pages' : 'history',
+        'link'  => valid_link((string)($in['link'] ?? '')),
+    ];
+
+    if ($i !== null) $h['sections'][$i] = $sec;
+    else $h['sections'][] = $sec;          // новый раздел — в конец, дальше можно сдвинуть
+    save_history($h);
+
+    if ($old && $old['img'] !== '' && $old['img'] !== $sec['img']) drop_image_if_unused($old['img'], load_posts());
+    return ['ok' => true, 'id' => $id];
+}
+
+function history_move(array $in): array
+{
+    $h = load_history();
+    $i = find_section($h, (string)($in['id'] ?? ''));
+    if ($i === null) throw new ApiError('Раздел не найден', 404);
+
+    // Двигаем только внутри своей группы: таймлайн отдельно, «Разделы школы» отдельно
+    $step = ((int)($in['dir'] ?? 0)) < 0 ? -1 : 1;
+    $grp  = $h['sections'][$i]['group'];
+    $j = $i + $step;
+    while ($j >= 0 && $j < count($h['sections']) && $h['sections'][$j]['group'] !== $grp) $j += $step;
+    if ($j >= 0 && $j < count($h['sections'])) {
+        [$h['sections'][$i], $h['sections'][$j]] = [$h['sections'][$j], $h['sections'][$i]];
+        save_history($h);
+    }
+    return ['ok' => true];
+}
+
+function history_delete(array $in): array
+{
+    $h = load_history();
+    $i = find_section($h, (string)($in['id'] ?? ''));
+    if ($i === null) throw new ApiError('Раздел не найден', 404);
+
+    $img = $h['sections'][$i]['img'];
+    array_splice($h['sections'], $i, 1);
+    save_history($h);
+    if ($img !== '') drop_image_if_unused($img, load_posts());
+    return ['ok' => true];
+}
+
+
+/* ==========================================================================
    Фотографии
    ========================================================================== */
 
@@ -631,5 +922,7 @@ function drop_image_if_unused(string $img, array $posts): void
 {
     if (valid_img($img) === '') return;
     foreach ($posts as $p) if ($p['img'] === $img) return;
+    if (history_uses_image($img)) return;
+    foreach (users() as $u) if (($u['photo'] ?? '') === $img) return;
     @unlink(__DIR__ . '/' . $img);
 }

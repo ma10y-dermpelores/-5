@@ -1,0 +1,15 @@
+[
+    {
+        "login": "director",
+        "name": "Шуптиева Елена Александровна",
+        "role": "director",
+        "active": true,
+        "hash": "$2y$10$4IR22n9jMsYUAFdhCWYQReGqk90uUWyCPJMyIF0oylHImTLSbVD8u",
+        "default_pw": true,
+        "created": "11.12.2026",
+        "last": "Шуптиева",
+        "first": "Елена",
+        "middle": "Александровна",
+        "photo": ""
+    }
+]

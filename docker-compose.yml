@@ -4,7 +4,9 @@ services:
     ports:
       - "8080:80"            # сайт: http://localhost:8080  ·  админка: /admin.html
     environment:
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-gagarin5}   # задайте свой в файле .env
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}   # свой пароль в файле .env; если пусто — случайный, см. docker compose logs web
+      SITE_URL: ${SITE_URL:-}                       # https://ваш-домен.ru — для canonical, карты сайта и превью в соцсетях
+      GA_ID: ${GA_ID:-}                             # G-XXXXXXXXXX из Google Analytics (необязательно)
     volumes:
       - school_data:/var/www/html/data
     restart: unless-stopped

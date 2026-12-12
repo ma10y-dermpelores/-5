@@ -16,6 +16,7 @@
   ║        #view-posts    новости (все сотрудники)                       ║
   ║        #view-staff    сотрудники (только директор)                   ║
   ║        #view-profile  мой профиль и смена пароля                     ║
+  ║        #view-history  страница «История школы» (только директор)      ║
   ╚══════════════════════════════════════════════════════════════════════╝
 -->
 
@@ -28,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css?v=5">
 </head>
 
 <body>
@@ -75,18 +76,56 @@
         <button type="button" data-view="staff" data-director>Сотрудники</button>
         <button type="button" data-view="profile">Мой профиль</button>
       </nav>
+      <!-- «История школы»: отдельное меню, им управляет admin-history.js (видно только директору) -->
+      <nav class="menu" id="menu-extra" aria-label="Страницы сайта" hidden>
+        <button type="button" id="h-open">История школы</button>
+      </nav>
 
       <div class="side-foot">
-        <div class="who">
+        <button class="who" id="who-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="who-pop" title="Мой профиль">
           <span class="avatar" id="who-avatar"></span>
           <div><b id="who-name"></b><small id="who-role"></small></div>
-        </div>
+        </button>
         <div class="side-links">
           <a class="btn small" href="index.html" target="_blank" rel="noopener">Открыть сайт</a>
           <button class="btn small" id="logout" type="button">Выйти</button>
         </div>
       </div>
     </aside>
+
+    <!-- Окошко профиля: открывается по клику на карточку сотрудника внизу колонки -->
+    <div class="who-pop" id="who-pop" role="dialog" aria-label="Мой профиль" hidden>
+      <div class="wp-cover" aria-hidden="true"></div>
+      <div class="wp-head">
+        <span class="avatar" id="wp-avatar"></span>
+        <div class="wp-id">
+          <b id="wp-name"></b>
+          <span class="badge" id="wp-role"></span>
+        </div>
+      </div>
+
+      <div class="wp-body">
+        <div class="wp-alert" id="wp-alert" hidden>
+          <span><b>Пароль ещё стандартный.</b> Любой, кто его знает, сможет войти.</span>
+          <button class="btn small" type="button" data-wp="password">Сменить</button>
+        </div>
+
+        <dl class="wp-info">
+          <dt>Логин</dt>          <dd id="wp-login"></dd>
+          <dt>В системе с</dt>    <dd id="wp-created"></dd>
+          <dt id="wp-posts-l">Мои посты</dt> <dd id="wp-posts"></dd>
+          <dt data-director>Сотрудники</dt>  <dd data-director id="wp-staff">…</dd>
+        </dl>
+
+        <div class="wp-actions">
+          <button class="btn soft small" type="button" data-wp="profile">Профиль и фото</button>
+          <button class="btn soft small" type="button" data-wp="password">Сменить пароль</button>
+          <button class="btn soft small" type="button" data-wp="staff" data-director>Сотрудники</button>
+          <a class="btn soft small" href="index.html" target="_blank" rel="noopener">Открыть сайт</a>
+          <button class="btn danger small" type="button" data-wp="logout">Выйти</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Контент -->
     <main class="content">
@@ -203,12 +242,33 @@
         <div class="page-head"><h1>Мой профиль</h1></div>
 
         <div class="card profile">
+          <div class="pf-photo">
+            <span class="avatar avatar-lg" id="pf-avatar"></span>
+            <div>
+              <div class="row">
+                <label class="btn soft small">
+                  <span>Выбрать фото</span>
+                  <input id="pf-photo" type="file" accept="image/*" hidden>
+                </label>
+                <button class="btn danger small" id="pf-photo-remove" type="button" hidden>Убрать</button>
+              </div>
+              <small class="muted">JPG, PNG или WebP до 5 МБ. Лучше квадратное, лицо по центру.</small>
+            </div>
+          </div>
           <dl>
-            <dt>Имя</dt>   <dd id="pf-name"></dd>
             <dt>Логин</dt> <dd id="pf-login"></dd>
             <dt>Роль</dt>  <dd id="pf-role"></dd>
           </dl>
         </div>
+
+        <form class="card profile" id="name-form" style="margin-top:18px">
+          <h2>Мои данные</h2>
+          <label class="field"><span>Фамилия</span><input id="nm-last" maxlength="40" autocomplete="family-name" required></label>
+          <label class="field"><span>Имя</span><input id="nm-first" maxlength="40" autocomplete="given-name" required></label>
+          <label class="field"><span>Отчество</span><input id="nm-middle" maxlength="40" autocomplete="additional-name"></label>
+          <p id="nm-error" class="error" role="alert"></p>
+          <button class="btn" type="submit">Сохранить</button>
+        </form>
 
         <form class="card profile" id="pass-form" style="margin-top:18px">
           <h2>Сменить пароль</h2>
@@ -218,6 +278,104 @@
           <p id="pw-error" class="error" role="alert"></p>
           <button class="btn" type="submit">Сменить пароль</button>
         </form>
+      </section>
+
+      <!-- ---------------- История школы (только директор) ---------------- -->
+      <section id="view-history" hidden>
+        <div class="page-head">
+          <div>
+            <h1>История школы</h1>
+            <p>Страница «История» на сайте. Разделы идут сверху вниз в том же порядке, что и здесь.</p>
+          </div>
+          <div class="row">
+            <a class="btn soft" href="istoriya.html" target="_blank" rel="noopener">Открыть страницу</a>
+            <button class="btn" id="h-new" type="button">Новый раздел</button>
+          </div>
+        </div>
+
+        <div class="work">
+          <div>
+            <form class="card" id="h-meta-form" autocomplete="off">
+              <h2>Шапка страницы</h2>
+              <label class="field"><span>Заголовок</span><input id="hm-title" maxlength="120" required></label>
+              <label class="field"><span>Вступление</span><textarea id="hm-intro" maxlength="2000" style="min-height:130px"></textarea></label>
+              <div class="two">
+                <label class="field"><span>Девиз внизу страницы</span><input id="hm-quote" maxlength="160"><small>Оставьте пустым — блок скроется.</small></label>
+                <label class="field"><span>Подпись к девизу</span><input id="hm-note" maxlength="200"></label>
+              </div>
+              <div class="row" style="margin-top:18px"><button class="btn" type="submit">Сохранить шапку</button></div>
+            </form>
+
+            <h2 style="margin:28px 0 14px;font-size:1.1rem">Разделы</h2>
+            <div class="posts" id="h-list"></div>
+          </div>
+
+          <form class="card editor" id="h-editor" autocomplete="off">
+            <h2 id="h-editor-title">Новый раздел</h2>
+            <input type="hidden" id="h-id">
+
+            <div class="two">
+              <label class="field">
+                <span>Год или период</span>
+                <input id="h-year" maxlength="30" placeholder="1962 или 1978–1980">
+              </label>
+              <label class="field check">
+                <input id="h-show" type="checkbox" checked>
+                <span>Показывать на сайте</span>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Где показывать</span>
+              <select id="h-group">
+                <option value="history">История: на ленте времени</option>
+                <option value="pages">Разделы школы: карточки внизу страницы</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Заголовок раздела</span>
+              <input id="h-ttl" maxlength="200" required>
+            </label>
+
+            <div class="editor-tabs" role="group" aria-label="Режим текста">
+              <button type="button" id="h-mode-write" aria-pressed="true">Писать</button>
+              <button type="button" id="h-mode-preview" aria-pressed="false">Как увидят посетители</button>
+            </div>
+            <div id="h-write">
+              <div class="tools">
+                <button type="button" data-htool="## ">Подзаголовок</button>
+                <button type="button" data-htool="- ">Список</button>
+              </div>
+              <textarea id="h-text" aria-label="Текст раздела"></textarea>
+              <p class="muted" style="margin-top:6px;font-size:.8rem">Пустая строка — новый абзац. «## » в начале строки — подзаголовок, «- » — пункт списка.</p>
+            </div>
+            <div id="h-preview" class="prose" hidden></div>
+
+            <label class="field">
+              <span>Ссылка «Открыть на прежнем сайте» (необязательно)</span>
+              <input id="h-link" maxlength="300" placeholder="https://cosm5school.ru/...">
+            </label>
+
+            <div class="field">
+              <span>Фото (необязательно)</span>
+              <div class="photo">
+                <img id="h-photo-img" alt="" hidden>
+                <div class="photo-info" id="h-photo-info">Фото не выбрано</div>
+                <label class="btn soft small">
+                  <span id="h-photo-label">Выбрать</span>
+                  <input id="h-photo-file" type="file" accept="image/*">
+                </label>
+                <button class="btn danger small" id="h-photo-remove" type="button" hidden>Убрать</button>
+              </div>
+            </div>
+
+            <div class="row editor-actions">
+              <button class="btn" type="submit">Сохранить раздел</button>
+              <button class="btn soft" id="h-cancel" type="button">Отмена</button>
+            </div>
+          </form>
+        </div>
       </section>
 
     </main>
@@ -262,6 +420,7 @@
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
-  <script src="admin.js"></script>
+  <script src="admin.js?v=4"></script>
+  <script src="admin-history.js?v=1"></script>
 </body>
 </html>

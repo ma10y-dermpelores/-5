@@ -1,0 +1,10 @@
+# robots.txt — Школа №5 имени Гагарина
+User-agent: *
+Allow: /
+# Служебные разделы: в поиск не нужны
+Disallow: /admin.html
+Disallow: /api.php
+Disallow: /data/private/
+Disallow: /404.html
+
+Sitemap: https://school5.example.ru/sitemap.xml

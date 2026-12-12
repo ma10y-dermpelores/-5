@@ -32,13 +32,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Школа №5 имени Гагарина</title>
+  <title>Школа №5 имени Гагарина, Батайск — новости, история, контакты</title>
+  <meta name="description" id="meta-desc" content="Сайт средней школы №5 имени Ю. А. Гагарина в Батайске: новости и объявления для родителей, история школы с 1962 года, отзывы, адрес и как добраться.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://school5.example.ru/">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Превью при отправке ссылки в соцсети и мессенджеры -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Школа №5 имени Гагарина, Батайск">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" id="og-title" content="Школа №5 имени Гагарина, Батайск — новости, история, контакты">
+  <meta property="og:description" id="og-desc" content="Новости и объявления для родителей, история школы с 1962 года, отзывы, адрес и как добраться.">
+  <meta property="og:url" content="https://school5.example.ru/">
+  <meta property="og:image" content="https://school5.example.ru/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Здание школы №5 имени Ю. А. Гагарина, г. Батайск">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Школа №5 имени Гагарина, Батайск">
+  <meta name="twitter:description" content="Новости и объявления для родителей, история школы, отзывы, адрес и как добраться.">
+  <meta name="twitter:image" content="https://school5.example.ru/og-image.jpg">
+
+  <!-- Разметка для поисковиков (schema.org): школа и сайт -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "School",
+      "@id": "https://school5.example.ru/#school",
+      "name": "Средняя общеобразовательная школа №5 имени Ю. А. Гагарина",
+      "alternateName": "СОШ №5 им. Гагарина, Батайск",
+      "url": "https://school5.example.ru/",
+      "logo": "https://school5.example.ru/logo.png",
+      "image": "https://school5.example.ru/og-image.jpg",
+      "telephone": "+78635457347",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Первомайское кольцо, 175",
+        "addressLocality": "Батайск",
+        "addressRegion": "Ростовская область",
+        "postalCode": "346880",
+        "addressCountry": "RU"
+      },
+      "sameAs": [
+        "https://cosm5school.ru"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://school5.example.ru/#website",
+      "url": "https://school5.example.ru/",
+      "name": "Школа №5 имени Гагарина, Батайск",
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://school5.example.ru/#school"
+      }
+    }
+  ]
+}
+  </script>
   <meta name="claude:search" content="Сайт школы: МБОУ СОШ №5 имени Ю. А. Гагарина, город Батайск. Космическая тема, история школы с 1962 года, достижения, новости, контакты и версия для слабовидящих. Похож на лендинг школы или музейный сайт.">
 
   <!-- Шрифты: Unbounded — заголовки, Golos Text — основной текст -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+
+  <link rel="stylesheet" href="extra.css">
 
   <style>
     /* ==========================================================================
@@ -1242,6 +1304,8 @@
 
   <!-- Без JavaScript экран загрузки не нужен — иначе он закрыл бы сайт навсегда -->
   <noscript><style>#preloader { display: none; }</style></noscript>
+  <link rel="stylesheet" href="motion.css?v=1">
+  <script src="motion.js?v=1"></script>
 </head>
 
 
@@ -1263,8 +1327,15 @@
       var el = document.getElementById('preloader');
       if (!el) return;
 
+      // Экран загрузки показываем один раз за визит: при переходах между страницами
+      // он только мешал бы плавности.
+      try {
+        if (sessionStorage.getItem('school5-seen')) { el.remove(); return; }
+        sessionStorage.setItem('school5-seen', '1');
+      } catch (e) { /* хранилище недоступно — покажем как обычно */ }
+
       var root = document.documentElement;
-      var MIN_SHOW = 900;     // минимум, мс: чтобы экран не мигал на быстром интернете
+      var MIN_SHOW = 700;     // минимум, мс: чтобы экран не мигал на быстром интернете
       var MAX_SHOW = 6000;    // максимум, мс: аварийно скрыть, даже если что-то грузится вечно
       var startedAt = Date.now();
       var hidden = false;
@@ -1306,8 +1377,9 @@
       <nav aria-label="Основное меню">
         <a href="#top"      data-nav="home">Главная</a>
         <a href="#about">О школе</a>
-        <a href="#history">История</a>
+        <a href="istoriya.html">История</a>
         <a href="#news"     data-nav="news">Новости</a>
+        <a href="#reviews">Отзывы</a>
         <a href="#links">Ресурсы</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -1343,7 +1415,7 @@
             <p class="lead">Батайск · основана в 1962 году. Девиз первого директора звучит до сих пор: «И это преодолеем». Больше шестидесяти лет, три этажа и один космический характер.</p>
             <div class="btns">
               <a class="btn" href="#about">Поехали!</a>
-              <a class="btn ghost" href="#history">История школы</a>
+              <a class="btn ghost" href="istoriya.html">История школы</a>
             </div>
           </div>
 
@@ -1520,6 +1592,8 @@
           <small>Девиз школы с первого педсовета, 24 августа 1962 года</small>
         </div>
 
+        <p style="margin-top:34px"><a class="btn" href="istoriya.html">Вся история школы →</a></p>
+
       </div>
     </section>
 
@@ -1583,6 +1657,33 @@
     </section>
 
 
+    <!-- ---------- Отзывы ----------
+         Берутся из data/reviews.json (только проверенные, настоящие отзывы).
+         Пока файл пуст, показывается приглашение оставить отзыв на картах.
+         Формат записи:
+         {"name":"Анна, мама ученика 5 класса","text":"Текст отзыва","date":"2026-11-02",
+          "source":"Яндекс Карты","url":"https://…"} -->
+    <section id="reviews">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <span class="eyebrow">Отзывы</span>
+            <h2>Что говорят о школе</h2>
+          </div>
+          <p>Мнения родителей, учеников и выпускников. Мы публикуем только подлинные отзывы и указываем, где их можно проверить.</p>
+        </div>
+
+        <div id="rv-list"></div>
+
+        <div class="rv-src">
+          <a class="btn" id="rv-ya" href="https://yandex.ru/maps/?text=%D1%88%D0%BA%D0%BE%D0%BB%D0%B0%20%E2%84%965%20%D0%91%D0%B0%D1%82%D0%B0%D0%B9%D1%81%D0%BA%20%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE%20175" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a>
+          <a class="btn soft" href="https://2gis.ru/search/%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0%20%E2%84%965%20%D0%91%D0%B0%D1%82%D0%B0%D0%B9%D1%81%D0%BA" target="_blank" rel="noopener">Отзывы в 2ГИС</a>
+          <a class="btn soft" href="contacts.html">Контакты и как добраться</a>
+        </div>
+      </div>
+    </section>
+
+
     <!-- ---------- Полезные ссылки ---------- -->
     <section id="links">
       <div class="wrap">
@@ -1619,6 +1720,7 @@
 
     <div class="nhero">
       <div class="wrap">
+        <nav class="crumbs" id="news-crumbs" aria-label="Хлебные крошки"></nav>
         <span class="eyebrow">Новости</span>
         <h1>Что происходит в школе</h1>
         <p>Объявления для родителей, памятки по безопасности, олимпиады и всё важное из жизни школы. Читайте прямо здесь: нажмите на заголовок, и новость раскроется.</p>
@@ -1678,7 +1780,10 @@
           <div>
             <b class="map-title">Первомайское кольцо, 175</b>
             <p class="map-city">Батайск, Ростовская область</p>
-            <a class="btn" href="https://yandex.ru/maps/?text=%D0%91%D0%B0%D1%82%D0%B0%D0%B9%D1%81%D0%BA%2C%20%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE%2C%20175">Построить маршрут</a>
+            <div class="btns">
+              <a class="btn" href="https://yandex.ru/maps/?rtext=~%D0%91%D0%B0%D1%82%D0%B0%D0%B9%D1%81%D0%BA%2C%20%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE%2C%20175&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
+              <a class="btn ghost" href="contacts.html">Карта и как добраться</a>
+            </div>
           </div>
         </div>
 
@@ -1687,6 +1792,13 @@
       <footer>
         <span>© МБОУ СОШ №5 им. Ю. А. Гагарина</span>
         <span>Дизайн-концепт. Сведения взяты с официального сайта cosm5school.ru</span>
+        <div class="flinks">
+          <a href="istoriya.html">История школы</a>
+          <a href="contacts.html">Контакты и как добраться</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="privacy.html">Политика конфиденциальности</a>
+          <button type="button" data-cookie-settings>Настройки cookie</button>
+        </div>
         <a class="staff-link" href="admin.html" rel="nofollow">Вход для сотрудников</a>
       </footer>
 
@@ -2054,8 +2166,44 @@
       const homeView = document.getElementById('home');
       const newsView = document.getElementById('newsview');
 
-      const TITLE_HOME = 'Школа №5 имени Гагарина';
-      const TITLE_NEWS = 'Новости — Школа №5 имени Гагарина';
+      const SCHOOL = 'Школа №5 имени Гагарина';
+      const TITLE_HOME = 'Школа №5 имени Гагарина, Батайск — новости, история, контакты';
+      const TITLE_NEWS = 'Новости — ' + SCHOOL + ', Батайск';
+      const DESC_HOME = 'Сайт средней школы №5 имени Ю. А. Гагарина в Батайске: новости и объявления для родителей, история школы с 1962 года, отзывы, адрес и как добраться.';
+      const DESC_NEWS = 'Новости школы №5 имени Гагарина: объявления для родителей, памятки по безопасности, олимпиады и события школьной жизни.';
+
+      // У каждого раздела главной — свой заголовок вкладки и описание
+      const SECTIONS = {
+        '#about':   ['О школе — ' + SCHOOL + ', Батайск',  'О школе №5 имени Гагарина в Батайске: чем живёт школа, направления и достижения.'],
+        '#history': ['История школы — ' + SCHOOL,          'История школы №5 имени Ю. А. Гагарина с 1962 года: ключевые даты и события.'],
+        '#latest':  ['Последние новости — ' + SCHOOL,      'Последние публикации школы №5 имени Гагарина.'],
+        '#reviews': ['Отзывы о школе — ' + SCHOOL,         'Отзывы родителей, учеников и выпускников школы №5 имени Гагарина, Батайск.'],
+        '#links':   ['Полезные ссылки — ' + SCHOOL,        'Официальные порталы для учеников и родителей: Госуслуги, Минпросвещения, ФИПИ, Рособрнадзор.'],
+        '#contacts':['Контакты — ' + SCHOOL + ', Батайск', 'Телефон и адрес школы №5 имени Гагарина: Батайск, Первомайское кольцо, 175.']
+      };
+
+      // Обновить заголовок вкладки, описание и подписи для соцсетей
+      function setMeta(title, desc) {
+        document.title = title;
+        const set = (id, v) => { const m = document.getElementById(id); if (m) m.setAttribute('content', v); };
+        set('meta-desc', desc);
+        set('og-title', title);
+        set('og-desc', desc);
+      }
+
+      // Хлебные крошки на странице новостей: Главная › Новости › [новость]
+      function setCrumbs(articleTitle) {
+        const box = document.getElementById('news-crumbs');
+        if (!box) return;
+        const items = ['<li><a href="#top">Главная</a></li>'];
+        if (articleTitle) {
+          items.push('<li><a href="#news">Новости</a></li>');
+          items.push('<li><span aria-current="page">' + esc(articleTitle) + '</span></li>');
+        } else {
+          items.push('<li><span aria-current="page">Новости</span></li>');
+        }
+        box.innerHTML = '<ol>' + items.join('') + '</ol>';
+      }
 
       function route(isFirstLoad) {
         // 1. Прочитать хэш (decodeURIComponent может упасть на кривом адресе)
@@ -2066,7 +2214,11 @@
         const isNews = /^#news(-|$)/.test(hash);
         homeView.hidden = isNews;
         newsView.hidden = !isNews;
-        document.title = isNews ? TITLE_NEWS : TITLE_HOME;
+        // Заголовок, описание и крошки подставляются ниже, когда известно, какая новость открыта
+        if (!isNews) {
+          const s = SECTIONS[hash];
+          setMeta(s ? s[0] : TITLE_HOME, s ? s[1] : DESC_HOME);
+        }
 
         // 3. Подсветить текущий пункт меню (на главной — только если мы в самом верху)
         const currentNav = isNews ? 'news' : 'home';
@@ -2098,6 +2250,14 @@
               details.open = true;
               target = details;
             }
+          }
+          const article = id ? NEWS.find(n => n.id === id) : null;
+          if (article) {
+            setMeta(article.title + ' — Новости — ' + SCHOOL, article.lead || DESC_NEWS);
+            setCrumbs(article.title);
+          } else {
+            setMeta(TITLE_NEWS, DESC_NEWS);
+            setCrumbs('');
           }
         } else if (hash && hash !== '#top') {
           try { target = document.querySelector(hash); } catch (_) { /* некорректный селектор */ }
@@ -2136,14 +2296,21 @@
       renderFilters();
       renderList();
 
-      addEventListener('hashchange', () => route(false));
+      addEventListener('hashchange', () => {
+        // Между «Главной» и «Новостями» — плавный кросс-фейд (motion.js).
+        // Прокрутка внутри главной по-прежнему обычная.
+        const toNews  = /^#news(-|$)/.test(location.hash);
+        const wasNews = !newsView.hidden;
+        if (window.moViewSwap && toNews !== wasNews) window.moViewSwap(() => route(false));
+        else route(false);
+      });
       route(true);
 
       /* ======================================================================
-         ПОСТЫ ИЗ АДМИНКИ: файл posts.json рядом с index.html (см. admin.html)
+         ПОСТЫ ИЗ АДМИНКИ: файл data/posts.json (его пишет api.php) (см. admin.html)
          ====================================================================== */
       function loadPosts() {
-        fetch('posts.json?' + Date.now())
+        fetch('data/posts.json?' + Date.now())
           .then(r => r.ok ? r.json() : [])
           .then(list => {
             if (!Array.isArray(list) || !list.length) return;
@@ -2179,10 +2346,44 @@
       }
       loadPosts();
 
+      /* ======================================================================
+         ОТЗЫВЫ: data/reviews.json (только настоящие, проверенные отзывы)
+         ====================================================================== */
+      function loadReviews() {
+        const box = document.getElementById('rv-list');
+        if (!box) return;
+
+        const empty = () => {
+          box.innerHTML = '<div class="rv-empty"><p>Отзывы мы публикуем только подлинные и с указанием источника, поэтому здесь пока пусто. ' +
+            'Прочитать мнения о школе и оставить свой отзыв можно на картах: нажмите кнопку ниже.</p></div>';
+        };
+
+        fetch('data/reviews.json?' + Date.now())
+          .then(r => r.ok ? r.json() : [])
+          .then(list => {
+            list = (Array.isArray(list) ? list : []).filter(r => r && r.name && r.text);
+            if (!list.length) return empty();
+
+            box.innerHTML = '<div class="rv-grid">' + list.map(r => {
+              const src = r.source
+                ? (/^https?:\/\//.test(r.url || '')
+                    ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener nofollow">' + esc(r.source) + '</a>'
+                    : esc(r.source))
+                : '';
+              const meta = [r.date ? esc(r.date) : '', src].filter(Boolean).join(' · ');
+              return '<figure class="rv"><blockquote>' + esc(r.text) + '</blockquote>' +
+                     '<figcaption><b>' + esc(r.name) + '</b>' + (meta ? '<br>' + meta : '') + '</figcaption></figure>';
+            }).join('') + '</div>';
+          })
+          .catch(empty);
+      }
+      loadReviews();
+
       initLowVisionToggle();
 
     })();
   </script>
+  <script src="analytics.js" defer></script>
 
 </body>
 </html>

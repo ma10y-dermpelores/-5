@@ -1,0 +1,214 @@
+/* ==========================================================================
+   motion.css — плавность и переходы для всего сайта
+   Подключается ПОСЛЕ style.css / extra.css / инлайн-стилей (в конце <head>).
+   Работает вместе с motion.js. Ничего не ломает: если JS не загрузился,
+   страница выглядит как раньше.
+   ========================================================================== */
+
+:root {
+  --mo-ease:   cubic-bezier(.22, 1, .36, 1);     /* мягкое торможение в конце */
+  --mo-ease-io: cubic-bezier(.65, 0, .35, 1);    /* плавный старт и финиш */
+}
+
+
+/* ---------- 1. Переходы между страницами (index ↔ контакты ↔ политика) ----------
+   Chrome, Edge, Safari 18.2+: настоящая кросс-фейд анимация. Шапка остаётся на месте.
+   Остальные браузеры получают запасной вариант (см. «mo-fb» ниже). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+header { view-transition-name: site-header; }
+
+::view-transition-old(root) { animation: moPageOut .32s var(--mo-ease) both; }
+::view-transition-new(root) { animation: moPageIn  .6s  var(--mo-ease) both; }
+::view-transition-group(site-header) { animation-duration: 0s; }
+
+@keyframes moPageOut { to   { opacity: 0; transform: translateY(-8px); } }
+@keyframes moPageIn  { from { opacity: 0; transform: translateY(14px); } }
+
+/* Запасной вариант для браузеров без View Transitions */
+html.mo-fb body { animation: moFade .55s var(--mo-ease) backwards; }
+html.mo-fb.mo-leave body { opacity: 0; transition: opacity .25s ease; }
+
+/* Переключение «Главная ↔ Новости» внутри index.html */
+#home, #newsview { animation: moView .55s var(--mo-ease) backwards; }
+html.mo-vt #home, html.mo-vt #newsview { animation: none; }
+@keyframes moView { from { opacity: 0; translate: 0 14px; } }
+@keyframes moFade { from { opacity: 0; } }
+
+
+/* ---------- 2. Появление блоков при прокрутке ----------
+   motion.js ставит data-mo на нужные блоки и класс .mo-in, когда они
+   попадают в экран. Используем свойства translate / scale (а не transform),
+   чтобы не конфликтовать с hover-эффектами карточек. */
+html.mo [data-mo]:not(.mo-in) { opacity: 0; translate: 0 28px; }
+html.mo [data-mo="zoom"]:not(.mo-in) { translate: none; scale: .965; }
+
+html.mo [data-mo].mo-in {
+  animation: moUp .95s var(--mo-ease) calc(var(--i, 0) * 80ms) backwards;
+}
+html.mo [data-mo="zoom"].mo-in {
+  animation-name: moZoom; animation-duration: 1.25s;
+}
+@keyframes moUp   { from { opacity: 0; translate: 0 28px; } }
+@keyframes moZoom { from { opacity: 0; scale: .965; } }
+
+/* Таймлайн: контейнер не двигается — рисуется линия, затем появляются события */
+html.mo .tl[data-mo]:not(.mo-in) { opacity: 1; translate: none; }
+html.mo .tl[data-mo].mo-in { animation: none; }
+html.mo .tl[data-mo]::before { transform-origin: top; }
+html.mo .tl[data-mo]:not(.mo-in)::before { transform: scaleY(0); }
+html.mo .tl[data-mo].mo-in::before { animation: moLine 1.8s var(--mo-ease-io) backwards; }
+@keyframes moLine { from { transform: scaleY(0); } }
+
+html.mo .ev[data-mo]::before { transition: none; }
+html.mo .ev[data-mo]:not(.mo-in)::before { scale: 0; }
+html.mo .ev[data-mo].mo-in::before {
+  animation: moDot .7s var(--mo-ease) calc(var(--i, 0) * 80ms + .25s) backwards;
+}
+@keyframes moDot { from { scale: 0; } }
+
+
+/* ---------- 3. Шапка ---------- */
+header {
+  transition: background-color .4s ease, box-shadow .5s var(--mo-ease);
+}
+header.is-scrolled {
+  background: rgba(var(--night-rgb), .97);
+  box-shadow: 0 10px 34px -14px rgba(6, 16, 40, .6);
+}
+body.lv header.is-scrolled { background: #000; box-shadow: none; }
+
+header .logo img { transition: transform .5s var(--mo-ease); transform-origin: left center; }
+header .logo:hover img { transform: scale(1.06) rotate(-2deg); }
+header.is-scrolled .logo img { transform: scale(.9); }
+header.is-scrolled .logo:hover img { transform: scale(.96) rotate(-2deg); }
+
+/* Меню: линия подчёркивания «выезжает» слева */
+header nav a { position: relative; padding: 6px 0; transition: opacity .3s, color .3s; }
+header nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--gold); border-radius: 2px;
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .5s var(--mo-ease);
+}
+header nav a:hover::after,
+header nav a[aria-current="page"]::after,
+header nav a.spy::after { transform: scaleX(1); transform-origin: left; }
+header nav a[aria-current="page"] { box-shadow: none; }
+body.lv header nav a::after { background: var(--lv-accent); }
+
+/* Когда включена подсветка по прокрутке, старый «aria-current» не дублируем */
+html.spy-on header nav a[aria-current="page"]:not(.spy) { opacity: .85; color: inherit; }
+html.spy-on header nav a[aria-current="page"]:not(.spy):not(:hover)::after { transform: scaleX(0); transform-origin: right; }
+html.spy-on header nav a.spy { opacity: 1; color: var(--gold); }
+
+.lvbtn, .mnews { transition: background-color .3s, color .3s, transform .35s var(--mo-ease), border-color .3s; }
+.lvbtn:hover, .mnews:hover { transform: translateY(-1px); }
+.lvbtn:active, .mnews:active { transform: scale(.97); }
+
+/* Тонкая полоса прогресса чтения */
+.mo-progress {
+  position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), #fff);
+  transform-origin: left; transform: scaleX(var(--mo-p, 0));
+  pointer-events: none; will-change: transform;
+}
+body.lv .mo-progress { background: var(--lv-accent); }
+
+
+/* ---------- 4. Кнопки, карточки, ссылки ---------- */
+.btn {
+  transition: transform .45s var(--mo-ease), box-shadow .45s var(--mo-ease),
+              background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -14px rgba(var(--night-rgb), .65); }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: .12s; }
+.btn.ghost:hover { background: rgba(var(--on-dark-rgb), .14); }
+.btn.soft:hover { background: rgba(47, 95, 158, .1); }
+body.lv .btn.soft:hover { background: rgba(255, 230, 0, .15); }
+.topband .btn:not(.ghost):hover,
+#history .btn:not(.ghost):hover,
+#contacts .btn:not(.ghost):hover { box-shadow: 0 14px 26px -14px rgba(0, 0, 0, .55); }
+
+.tile, .card, .rv, .cbox {
+  transition: transform .6s var(--mo-ease), box-shadow .6s var(--mo-ease),
+              border-color .35s ease, background-color .4s ease;
+}
+.tile:hover, .card:hover { transform: translateY(-6px); }
+.card:hover { box-shadow: 0 26px 48px -28px rgba(var(--night-rgb), .55); }
+.rv:hover, .cbox:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -28px rgba(var(--night-rgb), .45); }
+
+.card .go { display: inline-block; transition: transform .5s var(--mo-ease); }
+.card:hover .go { transform: translateX(6px); }
+
+.chips a {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease,
+              transform .45s var(--mo-ease), box-shadow .45s var(--mo-ease);
+}
+.chips a:hover { transform: translateY(-3px); box-shadow: 0 12px 22px -14px rgba(var(--night-rgb), .6); }
+
+.filters button { transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .4s var(--mo-ease); }
+.filters button:hover { transform: translateY(-2px); }
+.filters button:active { transform: scale(.96); }
+
+/* Ссылки в тексте: подчёркивание плавно меняется */
+.prose a, .cbox a:not(.btn), .nf ul a, .crumbs a, .flinks a, .art .full a {
+  transition: color .25s ease, opacity .25s ease, text-decoration-color .25s ease;
+}
+.flinks a:hover, .crumbs a:hover { text-decoration-color: currentColor; }
+.flinks button { transition: opacity .25s ease; }
+.flinks button:hover { opacity: .7; }
+
+/* Бегущая строка замирает под курсором */
+.band:hover .band-track { animation-play-state: paused; }
+
+
+/* ---------- 5. Новости: раскрытие и закрытие ---------- */
+.art summary h2 { transition: color .3s ease; }
+.art summary:hover h2 { color: var(--red); }
+.art .chev { transition: transform .6s var(--mo-ease), background-color .35s ease, border-color .35s ease, color .35s ease; }
+.art summary:hover .chev { border-color: var(--red); }
+.art[open] .full { animation: moFull .7s var(--mo-ease) .06s backwards; }
+@keyframes moFull { from { opacity: 0; translate: 0 -10px; } }
+
+/* Плавное изменение высоты (Chrome / Edge / новые Safari) */
+@supports selector(::details-content) {
+  .art { interpolate-size: allow-keywords; }
+  .art::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size .6s var(--mo-ease), content-visibility .6s allow-discrete;
+  }
+  .art[open]::details-content { block-size: auto; }
+}
+
+
+/* ---------- 6. Остальное ---------- */
+/* Плавное переключение режима «для слабовидящих» (класс ставит motion.js на 0,7 с) */
+html.mo-theme, html.mo-theme *, html.mo-theme *::before, html.mo-theme *::after {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease,
+              fill .45s ease, stroke .45s ease, box-shadow .45s ease !important;
+}
+
+/* Экран загрузки: логотип чуть приподнимается при исчезновении */
+#preloader .pl-inner { transition: transform .8s var(--mo-ease), opacity .5s ease; }
+#preloader.done .pl-inner { transform: translateY(-16px) scale(1.07); opacity: 0; }
+
+/* Баннер согласия на cookie выезжает снизу (его создаёт analytics.js) */
+.cc { animation: moCookie .9s var(--mo-ease) .9s backwards; }
+.cc button { transition: transform .35s var(--mo-ease), background-color .3s, color .3s; }
+.cc button:hover { transform: translateY(-2px); }
+.cc button:active { transform: scale(.96); }
+@keyframes moCookie { from { opacity: 0; translate: 0 40px; } }
+
+/* Карта на странице контактов проявляется после загрузки */
+.mapframe iframe { animation: moFade .9s ease backwards; }
+
+/* Плавный скролл: уважаем тех, кто его отключил */
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.mo [data-mo], html.mo [data-mo]::before { opacity: 1 !important; translate: none !important; scale: none !important; transform: none !important; }
+  .mo-progress { display: none; }
+}
