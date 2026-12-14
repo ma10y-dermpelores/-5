@@ -1,0 +1,950 @@
+{
+  "files": [
+    {
+      "url": "https://cosm5school.ru/images/files/documents/schoolDOVERIA/shkola_doveria.pdf",
+      "local": "data/files/p-shkola-doveriya/shkola_doveria.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%A2%D0%9E%D0%A0_%D0%9C%D0%9E%D0%AF_%D0%A8%D0%9A%D0%9E%D0%9B%D0%90/8845288213043.mp4",
+      "local": "data/files/p-tor-moya-shkola/8845288213043.mp4"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%A2%D0%9E%D0%A0_%D0%9C%D0%9E%D0%AF_%D0%A8%D0%9A%D0%9E%D0%9B%D0%90/%D0%9A%D0%B0%D0%BA_%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C_%D1%83%D1%87%D1%91%D1%82%D0%BD%D1%83%D1%8E_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C_%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%93%D0%BE%D1%81%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%D1%85.mp4",
+      "local": "data/files/p-tor-moya-shkola/kak_sozdat_uchetnuyu_zapis_rebenka_na_gosuslugah.mp4"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9F%D0%A0%D0%B8%D0%BA%D0%B0%D0%B7%D1%8B_%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D0%B0%D1%80%D1%8C/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%A3%D0%9E_%D0%A2%D0%9E%D0%A0.pdf",
+      "local": "data/files/p-tor-moya-shkola/prikaz_uo_tor.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9F%D0%A0%D0%B8%D0%BA%D0%B0%D0%B7%D1%8B_%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D0%B0%D1%80%D1%8C/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%E2%84%96171%20%D0%BE%D1%82%2026_06_26%20%D0%9E%20%D0%B2%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D0%B8%20%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D1%81%D1%84%D0%B5%D1%80%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-tor-moya-shkola/prikaz_171_ot_26_06_26_o_vnedrenii_tipovogo_resheniya_v_sfere_obrazovaniya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/pravoustanavlivayushchie/svidetelstvo-o-gosudarstvennoj-akkredetacii.pdf",
+      "local": "data/files/p-ob-organizacii/svidetelstvo-o-gosudarstvennoj-akkredetacii.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/pravoustanavlivayushchie/licenziya-na-osushchestvlenie-obrazovatelnoj-deyatelnosti.pdf",
+      "local": "data/files/p-ob-organizacii/licenziya-na-osushchestvlenie-obrazovatelnoj-deyatelnosti.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE%20%D0%9C%D0%B8%D0%BD%D0%BF%D1%80%D0%BE%D1%81%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%D0%BE%D1%82%2016.01.2023%D0%B3.%20%E2%84%96%2003-68%20%D0%9E%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B8%20(%D0%9E%20%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D1%85%20%D0%BE%D0%B1%D1%89%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC).pdf",
+      "local": "data/files/p-fgos/pismo_minprosvescheniya_rossii_ot_16.01.2023g._03-68_o_napravlenii_informacii_o_vvedenii_federalnyh_osnovnyh_obscheobrazovatelnyh_programm_.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BE%20%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%A4%D0%9E%D0%9E%D0%9F.pdf",
+      "local": "data/files/p-fgos/informaciya_o_vvedenii_foop.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/frp_literaturnoe_chtenie_noo.pdf",
+      "local": "data/files/p-fgos/frp_literaturnoe_chtenie_noo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/frp_okruzhayuwij_mir_noo.pdf",
+      "local": "data/files/p-fgos/frp_okruzhayuwij_mir_noo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/frp_russkij_yazyk_noo.pdf",
+      "local": "data/files/p-fgos/frp_russkij_yazyk_noo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/fop_obwestvoznanie_ooo.pdf",
+      "local": "data/files/p-fgos/fop_obwestvoznanie_ooo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/frp_geografiya_ooo.pdf",
+      "local": "data/files/p-fgos/frp_geografiya_ooo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/frp_obzh_ooo.pdf",
+      "local": "data/files/p-fgos/frp_obzh_ooo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/frp_ooo_istoriya.pdf",
+      "local": "data/files/p-fgos/frp_ooo_istoriya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/frp_ooo_predmeta_russkij_yazyk.pdf",
+      "local": "data/files/p-fgos/frp_ooo_predmeta_russkij_yazyk.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/poop_noo_18_marta_2022.pdf",
+      "local": "data/files/p-fgos/poop_noo_18_marta_2022.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%80%D0%BF/poop_ooo_18_marta_2022.pdf",
+      "local": "data/files/p-fgos/poop_ooo_18_marta_2022.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%9C%D0%B8%D0%BD%D0%BF%D1%80%D0%BE%D1%81%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D0%A4%20%D0%BE%D1%82%2031.05.2021%20%E2%84%96286%20%D0%9E%D0%B1%20%D1%83%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%A4%D0%93%D0%9E%D0%A1%20%D0%9D%D0%9E%D0%9E.pdf",
+      "local": "data/files/p-fgos/prikaz_minprosvescheniya_rf_ot_31.05.2021_286_ob_utverzhdenii_fgos_noo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%9C%D0%B8%D0%BD%D0%BF%D1%80%D0%BE%D1%81%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D0%A4%20%D0%BE%D1%82%2031.05.2021%20%E2%84%96287%20%D0%9E%D0%B1%20%D1%83%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%A4%D0%93%D0%9E%D0%A1%20%D0%9E%D0%9E%D0%9E.pdf",
+      "local": "data/files/p-fgos/prikaz_minprosvescheniya_rf_ot_31.05.2021_287_ob_utverzhdenii_fgos_ooo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9F%D1%80.%20%D0%BE%D1%82%201223%20%E2%84%96%2006.12.2022.pdf",
+      "local": "data/files/p-fgos/pr._ot_1223_06.12.2022.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BC%D0%B8%D0%BD%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%A0%D0%9E%20%D0%BE%D1%82%2020.12.2021%20%E2%84%961135%20%D0%9E%D0%B1%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D0%BF%D0%BE%20%D0%B2%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D1%8E%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D1%85%20%D0%A4%D0%93%D0%9E%D0%A1%20%D0%9D%D0%9E%D0%9E%20%D0%B8%20%D0%A4%D0%93%D0%9E%D0%A1%20%D0%9E%D0%9E%D0%9E.pdf",
+      "local": "data/files/p-fgos/prikaz_minobrazovaniya_ro_ot_20.12.2021_1135_ob_organizacii_raboty_po_vnedreniyu_obnovlennyh_fgos_noo_i_fgos_ooo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BC%D0%B8%D0%BD%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%A0%D0%9E%20%D0%BE%D1%82%2025.02.2022%20%E2%84%96179%20%D0%9E%D0%B1%20%D1%83%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%BF%D0%BB%D0%B0%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%80%D0%BE%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B8%D0%B9%20%D0%BF%D0%BE%20%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8E%20%D0%A4%D0%93%D0%9E%D0%A1%20%D0%9D%D0%9E%D0%9E%20%D0%B8%20%D0%A4%D0%93%D0%9E%D0%A1%20%D0%9E%D0%9E%D0%9E.pdf",
+      "local": "data/files/p-fgos/prikaz_minobrazovaniya_ro_ot_25.02.2022_179_ob_utverzhdenii_plana_meropriyatiy_po_vvedeniyu_fgos_noo_i_fgos_ooo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%98%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A4%D0%93%D0%9E%D0%A1%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-fgos/izmeneniya_fgos_prezentaciya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9E%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%A4%D0%93%D0%9E%D0%A1%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-fgos/obnovlennyy_fgos_prezentaciya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%E2%84%96%20947_%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A4%D0%93%D0%9E%D0%A1-1-2.pdf",
+      "local": "data/files/p-fgos/947_dorozhnaya_karta_fgos-1-2.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%E2%84%96%20947_%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%A4%D0%93%D0%9E%D0%A1-3-12_(2).pdf",
+      "local": "data/files/p-fgos/947_dorozhnaya_karta_fgos-3-12_2_.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%BD%D0%B3_%D0%A4%D0%93%D0%9E%D0%A1_(1).pdf",
+      "local": "data/files/p-fgos/monitoring_fgos_1_.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D1%87%D0%B5%D0%BA-%D0%BB%D0%B8%D1%81%D1%82%20%D1%81%D0%B2%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F.pdf",
+      "local": "data/files/p-fgos/chek-list_svodnaya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%D0%A4%D0%9E%D0%9E%D0%9F.pdf",
+      "local": "data/files/p-fgos/prikazfoop.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%9F%D1%80.%E2%84%96%2033.%20%20%D0%9E%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B8%20%D1%80%D0%B0%D0%B1.%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%BF%D0%BE%20%D0%A4%D0%93%D0%9E%D0%A1..pdf",
+      "local": "data/files/p-fgos/pr._33._o_sozdanii_rab.gruppy_po_fgos..pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%84%D0%B3%D0%BE%D1%81%20%D1%81%D0%B0%D0%B9%D1%82/%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D1%84%D0%B3%D0%BE%D1%81.pdf",
+      "local": "data/files/p-fgos/dorozhnaya_karta_fgos.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%B2%D1%81%D1%8F%D0%BA%D0%BE_%D1%80%D0%B0%D0%B7%D0%BD%D0%BE/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BA%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%80%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9.pdf",
+      "local": "data/files/p-testirovanie/pamyatka_dlya_roditeley.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%98%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D0%B5/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%E2%84%96510%20%D0%BE%D1%82%2005.03.25%20%D0%9E%D0%B1%20%D0%BE%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0%20%D0%B1%D0%B0%D0%BB%D0%BB%D0%BE%D0%B2.pdf",
+      "local": "data/files/p-testirovanie/prikaz_510_ot_05.03.25_ob_opredelenii_minimalnogo_kolichestva_ballov.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%98%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D0%B5/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%E2%84%96170_%D0%BE%D1%82%2004.03.25_%D0%9F%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-testirovanie/prikaz_170_ot_04.03.25_poryadok_provedeniya_testirovaniya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%98%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D0%B5/%D0%9E%20%D0%B2%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%B2%20%D1%81%D1%82%D0%B0%D1%82%D1%8C%D0%B8%2067%20%D0%B8%2078%20%D0%A4%D0%97%20%D0%9E%D0%B1%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%A0%D0%A4.pdf",
+      "local": "data/files/p-testirovanie/o_vnesenii_izmeneniy_v_stati_67_i_78_fz_ob_obrazovanii_rf.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BD%D0%B0%D1%81%D1%82%D0%B0%D0%B2%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE/2025-26/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%E2%84%96727_%D0%BE%D1%82_08.10.25.pdf",
+      "local": "data/files/p-testirovanie/prikaz_727_ot_08.10.25.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%B2%D1%81%D1%8F%D0%BA%D0%BE_%D1%80%D0%B0%D0%B7%D0%BD%D0%BE/%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BC%D0%B8%D0%BD%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8%20%D0%BE%D1%82%2030.06.2025%20%E2%84%96%20684_%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5_%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9%20%D0%BC%D0%B8%D0%B3%D1%80%D0%B0%D0%BD%D1%82%D0%BE%D0%B2.pdf",
+      "local": "data/files/p-testirovanie/prikaz_minobrazovaniya_rostovskoy_oblasti_ot_30.06.2025_684_izmenenie_raspisanie_testirovanie_detey_migrantov.pdf"
+    },
+    {
+      "url": "https://www.leocdn.ru/uploadsForSiteId/202153/content/98bc29e9-9851-4ac3-8519-92bcc1af90ac.pdf",
+      "local": "data/files/p-testirovanie/98bc29e9-9851-4ac3-8519-92bcc1af90ac.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%B2%D1%81%D1%8F%D0%BA%D0%BE_%D1%80%D0%B0%D0%B7%D0%BD%D0%BE/%D0%9F%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5.%20%D1%81%D0%BA%D0%B0%D0%BD.pdf",
+      "local": "data/files/p-testirovanie/poryadok_priema_na_obuchenie._skan.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%98%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D0%B5/%D0%97%D0%B0%D1%8F%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.pdf",
+      "local": "data/files/p-testirovanie/zayavlenie.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B9.pdf",
+      "local": "data/files/p-dop-obrazovanie/raspisanie_zanyatiy.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%BF%D0%BE%20%D0%B4%D0%BE%D0%BF.%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%D0%BC.pdf",
+      "local": "data/files/p-dop-obrazovanie/spisok_rabotnikov_po_dop.uslugam.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%B4%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BE%20%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8.pdf",
+      "local": "data/files/p-dop-obrazovanie/do_prikaz_o_zachislenii.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BB%D0%B0%D0%BD24_25.pdf",
+      "local": "data/files/p-dop-obrazovanie/uchebnyy_plan24_25.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%9A%D0%9E%D0%9C%D0%9F%D0%9B%D0%95%D0%9A-%D0%95%20%D0%A8%D0%9A%D0%9E%D0%9B%D0%90%2024.xlsx",
+      "local": "data/files/p-dop-obrazovanie/komplek-e_shkola_24.xlsx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%20%D0%BF%D0%BE%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf",
+      "local": "data/files/p-dop-obrazovanie/komplektovanie_grupp_po_napravlennosti.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BE%20%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%BF%D0%BE%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%D0%BC.pdf",
+      "local": "data/files/p-dop-obrazovanie/prikaz_o_zachislenii_po_dopolnitelnym_obrazovatelnym_programmam.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.pdf",
+      "local": "data/files/p-dop-obrazovanie/prilozhenie.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%9A%D0%B0%D0%BA_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C_%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D0%B5_%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80_%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-dop-obrazovanie/kak_zapisat_rebenka_na_portale_navigator_dopolnitelnogo_obrazovaniya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/%D0%92%D0%A1%D0%9E%D0%A82025/_2026.pdf",
+      "local": "data/files/p-olimpiady/2026.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/%D0%92%D0%A1%D0%9E%D0%A82025/2026.pdf",
+      "local": "data/files/p-olimpiady/2026_dfb671.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/%D0%92%D0%A1%D0%9E%D0%A82025/%D0%9F%D0%BB%D0%B0%D0%BA%D0%B0%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%88%D0%BA%D0%BE%D0%BB_%D0%A1%D1%82%D1%83%D0%BF%D0%B5%D0%BD%D0%B8%20%D1%83%D1%81%D0%BF%D0%B5%D1%85%D0%B0.pdf",
+      "local": "data/files/p-olimpiady/plakat_dlya_shkol_stupeni_uspeha.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/2026-27_1.pdf",
+      "local": "data/files/p-olimpiady/2026-27_1.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/874.pdf",
+      "local": "data/files/p-olimpiady/874.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/876.pdf",
+      "local": "data/files/p-olimpiady/876.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/prikaz_1200.pdf",
+      "local": "data/files/p-olimpiady/prikaz_1200.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/%D0%92%D0%A1%D0%9E%D0%A82025/%D0%B0%D1%80%D1%85%D0%B8%D0%B2_%D1%80%D0%B5%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2.zip",
+      "local": "data/files/p-olimpiady/arhiv_reultatov.zip"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/%D0%92%D0%A1%D0%9E%D0%A82025/%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%E2%84%96%201223%20%D0%B8%D1%82%D0%BE%D0%B3%D0%B8%20%D0%BC%D1%83%D0%BD%20%D1%8D%D1%82%D0%B0%D0%BF%20%D0%B2%D1%81%D0%BE%D1%88.pdf",
+      "local": "data/files/p-olimpiady/prikaz_1223_itogi_mun_etap_vsosh.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/OTM_bataysk.pdf",
+      "local": "data/files/p-olimpiady/OTM_bataysk.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/grafic_munic26.docx",
+      "local": "data/files/p-olimpiady/grafic_munic26.docx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_MHK.xls",
+      "local": "data/files/p-olimpiady/munic_MHK.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_OBZR.xls",
+      "local": "data/files/p-olimpiady/munic_OBZR.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_matematica.xls",
+      "local": "data/files/p-olimpiady/munic_matematica.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_tehnologia.xls",
+      "local": "data/files/p-olimpiady/munic_tehnologia.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_fizika.xls",
+      "local": "data/files/p-olimpiady/munic_fizika.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_fiz-ra.xls",
+      "local": "data/files/p-olimpiady/munic_fiz-ra.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_ecologia_5-11.xls",
+      "local": "data/files/p-olimpiady/munic_ecologia_5-11.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_biologia.xls",
+      "local": "data/files/p-olimpiady/munic_biologia.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_geografia.xls",
+      "local": "data/files/p-olimpiady/munic_geografia.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_angl.xls",
+      "local": "data/files/p-olimpiady/munic_angl.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_literatura.xls",
+      "local": "data/files/p-olimpiady/munic_literatura.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_russ_5-11.xls",
+      "local": "data/files/p-olimpiady/munic_russ_5-11.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_obchestvo_7-11.xls",
+      "local": "data/files/p-olimpiady/munic_obchestvo_7-11.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_istory_5-11.xls",
+      "local": "data/files/p-olimpiady/munic_istory_5-11.xls"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/30.09.26/munic_himia.xlsx",
+      "local": "data/files/p-olimpiady/munic_himia.xlsx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/VSOSH2026/russkiy_4klass2026.xlsx",
+      "local": "data/files/p-olimpiady/russkiy_4klass2026.xlsx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82.%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0/lager.pdf",
+      "local": "data/files/p-lager/lager.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B0%D0%B3%D0%B5%D1%80%D1%8C/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BB%D0%B0%D0%B3%D0%B5%D1%80%D1%8C%202026.docx",
+      "local": "data/files/p-lager/plan_lager_2026.docx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B0%D0%B3%D0%B5%D1%80%D1%8C/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%D0%BB%D0%B0%D0%B3%D0%B5%D1%80%D1%8F%202026.docx",
+      "local": "data/files/p-lager/programma_lagerya_2026.docx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/videos/71676075_free.mp4",
+      "local": "data/files/p-psiholog/71676075_free.mp4"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/protiv-korrupc/o-merah-po-protivodejstviyu-korrupczii.pdf",
+      "local": "data/files/p-antikorrupciya/o-merah-po-protivodejstviyu-korrupczii.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%D1%80%D1%83%D0%BF%D1%86%D0%B8%D1%8F/%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BE%20%D0%BD%D0%B0%D0%B7%D0%BD%20%D0%BE%D1%82%D0%B2%20%D0%BB%D0%B8%D1%86%D0%B0%20%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%D1%80%202022.pdf",
+      "local": "data/files/p-antikorrupciya/prikaz_o_nazn_otv_lica_antikorr_2022.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%D1%80%D1%83%D0%BF%D1%86%D0%B8%D1%8F/%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%D1%80%D1%83%D0%BF%D1%86%D0%B8%D1%8F%2021-22/pr-ob-utverzhd-plana-anticorr-meropr-21-22.pdf",
+      "local": "data/files/p-antikorrupciya/pr-ob-utverzhd-plana-anticorr-meropr-21-22.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%D1%80%D1%83%D0%BF%D1%86%D0%B8%D1%8F/prikaz-223-1-ob-utverzhdenii-plana-meropriyatij-po-protivodejstviyu-korrupcii-na-20-21.pdf",
+      "local": "data/files/p-antikorrupciya/prikaz-223-1-ob-utverzhdenii-plana-meropriyatij-po-protivodejstviyu-korrupcii-na-20-21.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%D1%80%D1%83%D0%BF%D1%86%D0%B8%D1%8F/IMG_2438.pdf",
+      "local": "data/files/p-antikorrupciya/IMG_2438.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/protiv-korrupc/polozhenie-ob-antikorrupcionnoj-politike.PDF",
+      "local": "data/files/p-antikorrupciya/polozhenie-ob-antikorrupcionnoj-politike.PDF"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/protiv-korrupc/polozhenie-o-kodekse-ehtiki-i-sluzhebnogo-povedeniya.PDF",
+      "local": "data/files/p-antikorrupciya/polozhenie-o-kodekse-ehtiki-i-sluzhebnogo-povedeniya.PDF"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/protiv-korrupc/polozhenie-o-komissii-po-protivodejstviyu-korrupcii.PDF",
+      "local": "data/files/p-antikorrupciya/polozhenie-o-komissii-po-protivodejstviyu-korrupcii.PDF"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/protiv-korrupc/polozhenie-o-konflikte-interesov-pedagogicheskogo-i-inogo-rabotnika.PDF",
+      "local": "data/files/p-antikorrupciya/polozhenie-o-konflikte-interesov-pedagogicheskogo-i-inogo-rabotnika.PDF"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%D1%80%D1%83%D0%BF%D1%86%D0%B8%D1%8F/%D0%BF%D0%BB%D0%B0%D0%BD%20%D0%BA%D0%BE%D1%80%D1%83%D0%BF%D1%86%D0%B8%D0%B8.pdf",
+      "local": "data/files/p-antikorrupciya/plan_korupcii.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%D1%80%D1%83%D0%BF%D1%86%D0%B8%D1%8F/%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%BE%D1%80%2022-23/%D0%BF%D0%BB%D0%B0%D0%BD%20%D0%BC%D0%B5%D1%80%D0%BE%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B8%D0%B9%2022-23.pdf",
+      "local": "data/files/p-antikorrupciya/plan_meropriyatiy_22-23.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/protiv-korrupc/pamyatka_vzyatki.doc",
+      "local": "data/files/p-antikorrupciya/pamyatka_vzyatki.doc"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/protiv-korrupc/pamyatka-dlya-roditelej.doc",
+      "local": "data/files/p-antikorrupciya/pamyatka-dlya-roditelej.doc"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/protiv-korrupc/pamyatka-dlya-shkolnikov.docx",
+      "local": "data/files/p-antikorrupciya/pamyatka-dlya-shkolnikov.docx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/15975652483046.MP4",
+      "local": "data/files/p-antiterror/15975652483046.MP4"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/antiterror/861169504.pdf",
+      "local": "data/files/p-antiterror/861169504.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/antiterror/861169502.pdf",
+      "local": "data/files/p-antiterror/861169502.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F_%D1%87%D0%B0%D1%81%D1%82%D1%8C/23-24%20%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%D0%BF%D1%80%D0%BE%D1%82%D0%B8%D0%B2%D0%BE%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8E%20%D1%8D%D0%BA%D1%81%D1%82%D1%80%D0%B5%D0%BC%D0%B8%D0%B7%D0%BC%D0%B0%20%D0%B8%20%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0%20%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80%D0%B8%D0%B7%D0%BC%D0%B0%202.pdf",
+      "local": "data/files/p-antiterror/23-24_programma_protivodeystviyu_ekstremizma_i_profilaktika_terrorizma_2.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/antiterror/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BA%D0%B0_%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80.pdf",
+      "local": "data/files/p-antiterror/pamyatka_antiterror.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/roditelam.PDF",
+      "local": "data/files/p-antiterror/roditelam.PDF"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/pamjatki_ehkstremizm-roditeljam-pedagogam_14860341.pdf",
+      "local": "data/files/p-antiterror/pamjatki_ehkstremizm-roditeljam-pedagogam_14860341.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/pamyatka-shkolnikam-po-protivodejstviyu-terrorizmu.pptx",
+      "local": "data/files/p-antiterror/pamyatka-shkolnikam-po-protivodejstviyu-terrorizmu.pptx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/eikstremizm-listovka.jpg",
+      "local": "data/files/p-antiterror/eikstremizm-listovka.jpg"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/img5.jpg",
+      "local": "data/files/p-antiterror/img5.jpg"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/Screenshot_43.jpg",
+      "local": "data/files/p-antiterror/Screenshot_43.jpg"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/Terrorizm-ugroza-obshhestvu.jpg",
+      "local": "data/files/p-antiterror/Terrorizm-ugroza-obshhestvu.jpg"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%BF%D1%80%D0%BE%D1%82%D0%B8%D0%B2%D0%BE%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5-%D1%82%D0%B5%D1%80%D1%80%D0%BE%D1%80%D0%B8%D0%B7%D0%BC%D1%83.jpg",
+      "local": "data/files/p-antiterror/protivodeystvie-terrorizmu.jpg"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE%20%D0%A0%D0%BE%D1%81%D0%BE%D0%B1%D1%80%D0%BD%D0%B0%D0%B4%D0%B7%D0%BE%D1%80%D0%B0%20%D0%BE%D1%82%2004.12.2023%20%E2%84%9602-422.pdf",
+      "local": "data/files/p-vpr/pismo_rosobrnadzora_ot_04.12.2023_02-422.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%A0%D0%BE%D1%81%D0%BE%D0%B1%D1%80%D0%BD%D0%B0%D0%B4%D0%B7%D0%BE%D1%80%D0%B0%20%D0%BE%D1%82%2021.12.2023%20%E2%84%96%202160.pdf",
+      "local": "data/files/p-vpr/prikaz_rosobrnadzora_ot_21.12.2023_2160.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7_%D1%83%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%20%D0%92%D0%9F%D0%A0%20%D0%BE%D1%82%2029.12.2023.pdf",
+      "local": "data/files/p-vpr/prikaz_utverzhdenie_grafika_vpr_ot_29.12.2023.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%93%D1%80%D0%B0%D1%84%D0%B8%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%92%D0%9F%D0%A0%20%D0%B2%D0%B5%D1%81%D0%BD%D0%BE%D0%B9%202023.pdf",
+      "local": "data/files/p-vpr/grafik_provedeniya_vpr_vesnoy_2023.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%9F%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B2%D1%81%D0%B5%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D1%85%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B2%202023%20%D0%B3%D0%BE%D0%B4%D1%83.pdf",
+      "local": "data/files/p-vpr/poryadok_provedeniya_vserossiyskih_proverochnyh_rabot_v_2023_godu.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%E2%84%96121_14.02.2023_%D0%92%D0%9F%D0%A0%202022.doc",
+      "local": "data/files/p-vpr/prikaz_121_14.02.2023_vpr_2022.doc"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%9C%D0%91%D0%9E%D0%A3%20%D0%A1%D0%9E%D0%A8%20%E2%84%96%205_%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%92%D0%9F%D0%A0%20%D0%B2%D0%B5%D1%81%D0%BD%D0%BE%D0%B9%202023%D0%B3..pdf",
+      "local": "data/files/p-vpr/mbou_sosh_5_prikaz_o_provedenii_vpr_vesnoy_2023g..pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%E2%84%96195_10.03.2023_%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%92%D0%9F%D0%A0%202023.doc",
+      "local": "data/files/p-vpr/prikaz_195_10.03.2023_obektivnost_vpr_2023.doc"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%92%D0%9F%D0%A0/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%9C%D0%91%D0%9E%D0%A3%20%D0%A1%D0%9E%D0%A8%20%E2%84%96%205%20%D0%9E%D0%B1%20%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%92%D0%9F%D0%A0%202023.pdf",
+      "local": "data/files/p-vpr/prikaz_mbou_sosh_5_ob_obespechenii_obektivnosti_provedeniya_vpr_2023.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%93%D0%98%D0%902025-26/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7_%D1%83%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F_%D0%95%D0%93%D0%AD_2026.pdf",
+      "local": "data/files/p-gia/prikaz_utverzhdenie_raspisaniya_ege_2026.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%93%D0%98%D0%902025-26/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7_%D1%83%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F_%D0%9E%D0%93%D0%AD_2026.pdf",
+      "local": "data/files/p-gia/prikaz_utverzhdenie_raspisaniya_oge_2026.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%93%D0%98%D0%902025/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BC%D0%B8%D0%BD%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8%20%D0%BE%D1%82%2031.10.2024%20%E2%84%961015%20%D0%9E%D0%B1%20%D1%83%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5....pdf",
+      "local": "data/files/p-gia/prikaz_minobrazovaniya_rostovskoy_oblasti_ot_31.10.2024_1015_ob_utverzhde....pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%93%D0%98%D0%902025/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7_11-11-2024_787_2089_%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5_%D0%95%D0%93%D0%AD.pdf",
+      "local": "data/files/p-gia/prikaz_11-11-2024_787_2089_raspisanie_ege.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%93%D0%98%D0%902025/%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%9E%D0%93%D0%AD_2025.pdf",
+      "local": "data/files/p-gia/raspisanie_oge_2025.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%93%D0%98%D0%902025/%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%93%D0%92%D0%AD_2025.pdf",
+      "local": "data/files/p-gia/raspisanie_gve_2025.pdf"
+    },
+    {
+      "url": "https://www.leocdn.ru/uploadsForSiteId/202153/content/3fa15921-ba6c-493a-87cb-20dab22e8a10.pdf",
+      "local": "data/files/p-finansy/3fa15921-ba6c-493a-87cb-20dab22e8a10.pdf"
+    },
+    {
+      "url": "https://www.leocdn.ru/uploadsForSiteId/202153/content/d9595597-0add-46b4-b7a7-870bb8e1db77.PDF",
+      "local": "data/files/p-finansy/d9595597-0add-46b4-b7a7-870bb8e1db77.PDF"
+    },
+    {
+      "url": "https://www.leocdn.ru/uploadsForSiteId/202153/content/2052e238-a2f1-4910-9a69-9bcb003cbda9.pdf",
+      "local": "data/files/p-finansy/2052e238-a2f1-4910-9a69-9bcb003cbda9.pdf"
+    },
+    {
+      "url": "https://www.leocdn.ru/uploadsForSiteId/202153/content/a4f70416-86b0-4c0b-ac10-77955efdc131.pdf",
+      "local": "data/files/p-finansy/a4f70416-86b0-4c0b-ac10-77955efdc131.pdf"
+    },
+    {
+      "url": "https://www.leocdn.ru/uploadsForSiteId/202153/content/6eea2d26-9df4-4470-9bfb-e0ba95b2df09.pdf",
+      "local": "data/files/p-finansy/6eea2d26-9df4-4470-9bfb-e0ba95b2df09.pdf"
+    },
+    {
+      "url": "https://www.leocdn.ru/uploadsForSiteId/202153/content/bc3eae22-0506-48fa-8a7d-3206860a3184.pdf",
+      "local": "data/files/p-finansy/bc3eae22-0506-48fa-8a7d-3206860a3184.pdf"
+    },
+    {
+      "url": "https://www.leocdn.ru/uploadsForSiteId/202153/content/6028747e-d54b-4f1e-bc36-d358c0aad52c.pdf",
+      "local": "data/files/p-finansy/6028747e-d54b-4f1e-bc36-d358c0aad52c.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%20%D0%B2%201%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81/%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%BA%D1%80%D0%B5%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%20%D0%9E%D0%9E%202026-2027.pdf",
+      "local": "data/files/p-priem-1/postanovlenie_zakreplenie_za_oo_2026-2027.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%20%D0%B2%201%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81/23-03-2022__postanovlenie_682.pdf",
+      "local": "data/files/p-priem-1/23-03-2022_postanovlenie_682.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9F%D0%A0%D0%B8%D0%BA%D0%B0%D0%B7%D1%8B_%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D0%B0%D1%80%D1%8C/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BE%20%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B2%201%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.pdf",
+      "local": "data/files/p-priem-1/prikaz_o_zachislenii_v_1_klass.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/oge-2020_slovar_ponyatiy_k_93.pdf",
+      "local": "data/files/p-resursnyj-centr/oge-2020_slovar_ponyatiy_k_93.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/ponyatiya_oge_9_3_2020_god.pdf",
+      "local": "data/files/p-resursnyj-centr/ponyatiya_oge_9_3_2020_god.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/200921-ru-var3.pdf",
+      "local": "data/files/p-resursnyj-centr/200921-ru-var3.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/200928-ru-var4.pdf",
+      "local": "data/files/p-resursnyj-centr/200928-ru-var4.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/201005-ru-var5.pdf",
+      "local": "data/files/p-resursnyj-centr/201005-ru-var5.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/201012-ru-var6.pdf",
+      "local": "data/files/p-resursnyj-centr/201012-ru-var6.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/slovar-frazeologizmov.doc",
+      "local": "data/files/p-resursnyj-centr/slovar-frazeologizmov.doc"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/zadanie-2-OGE.docx",
+      "local": "data/files/p-resursnyj-centr/zadanie-2-OGE.docx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/zadanie-3-OGE.docx",
+      "local": "data/files/p-resursnyj-centr/zadanie-3-OGE.docx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/zadanie-4-OGE.pdf",
+      "local": "data/files/p-resursnyj-centr/zadanie-4-OGE.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80/sochinenie-egeh-2021-legion.pdf",
+      "local": "data/files/p-resursnyj-centr/sochinenie-egeh-2021-legion.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/%D0%A3%D1%81%D1%82%D0%B0%D0%B2.pdf",
+      "local": "data/files/p-sport-klub/ustav.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.pdf",
+      "local": "data/files/p-sport-klub/polozhenie.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/%D0%9F%D0%BB%D0%B0%D0%BD.pdf",
+      "local": "data/files/p-sport-klub/plan.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/%D0%9F%D0%BB%D0%B0%D0%BD%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B.pdf",
+      "local": "data/files/p-sport-klub/plan_raboty.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20288.pdf",
+      "local": "data/files/p-sport-klub/prikaz_288.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/SCK_289.pdf",
+      "local": "data/files/p-sport-klub/SCK_289.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7.pdf",
+      "local": "data/files/p-sport-klub/analiz.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/%D0%BE%20%D0%A8%D0%A1%D0%9A_pdf.pdf",
+      "local": "data/files/p-sport-klub/o_shsk_pdf.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%A8%D0%A1%D0%9A/%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BE%20%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D1%8E%D1%89%D0%B8%D1%85%D1%81%D1%8F%20%D0%B2%20%D0%A8%D0%A1%D0%9A_pdf.pdf",
+      "local": "data/files/p-sport-klub/prikaz_o_zachislenii_obuchayuschihsya_v_shsk_pdf.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B/%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%20%D0%BE%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B_pdf.pdf",
+      "local": "data/files/p-sport-klub/protokol_olimpiady_pdf.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%B0%D1%82%D1%80/%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%E2%84%96284%D0%BE%D1%82010925.pdf",
+      "local": "data/files/p-teatr-muza/prikaz_284ot010925.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%B0%D1%82%D1%80/musaPrikaz2026-2027.pdf",
+      "local": "data/files/p-teatr-muza/musaPrikaz2026-2027.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%B0%D1%82%D1%80/%D0%9E%D1%82%D1%87%D0%B5%D1%82%20%D0%94%D0%9E%2024-25%20%D0%B3%D0%BE%D0%B4.docx",
+      "local": "data/files/p-teatr-muza/otchet_do_24-25_god.docx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%83%D0%BA%D0%B0%D0%B7%20204.pdf",
+      "local": "data/files/p-proforientaciya/ukaz_204.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%83%D0%BA%D0%B0%D0%B7%20240.pdf",
+      "local": "data/files/p-proforientaciya/ukaz_240.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%84%D0%B7-304.pdf",
+      "local": "data/files/p-proforientaciya/fz-304.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20317.pdf",
+      "local": "data/files/p-proforientaciya/postanovlenie_317.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%201642.pdf",
+      "local": "data/files/p-proforientaciya/postanovlenie_1642.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%9D%D0%9F%20%D0%9E%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5.pdf",
+      "local": "data/files/p-proforientaciya/np_obrazovanie.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D1%8F%20%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-proforientaciya/strategiya_razvitiya_vospitaniya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%BF%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82%20%D0%A4%D0%9F%20%D0%A3%D1%81%D0%BF%D0%B5%D1%85%20%D0%BA%D0%B0%D0%B6%D0%B4%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D0%BA%D0%B0.pdf",
+      "local": "data/files/p-proforientaciya/pasport_fp_uspeh_kazhdogo_rebenka.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-proforientaciya/koncepciya_razvitiya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C.pdf",
+      "local": "data/files/p-proforientaciya/regionalnaya_model.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20556.pdf",
+      "local": "data/files/p-proforientaciya/prikaz_556.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%BC%D1%80%20%D0%BF%D0%BE%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B2%20%D0%9E%D0%9E.pdf",
+      "local": "data/files/p-proforientaciya/mr_po_organizacii_proforientacii_v_oo.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%9C%D0%A0%20%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-proforientaciya/mr_proektoriya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BE%D1%82%2009.08.2023%20%20%20%20%E2%84%96%20747.pdf",
+      "local": "data/files/p-proforientaciya/prikaz_ot_09.08.2023_747.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%20%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8.%202023-2024%D0%B3%D0%B3..pdf",
+      "local": "data/files/p-proforientaciya/polozhenie_o_proforientacii._2023-2024gg..pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D0%9F%D0%A0%D0%9E%D0%93%D0%A0%D0%90%D0%9C%D0%9C%D0%90%20%D0%9F%D0%A0%D0%9E%D0%A4%D0%9E%D0%A0%D0%98%D0%95%D0%9D%D0%A2.%20%20%D0%9C%D0%91%D0%9E%D0%A3%20%D0%A1%D0%9E%D0%A8%20%E2%84%965.2023-2024%D0%B3%D0%B3..pdf",
+      "local": "data/files/p-proforientaciya/programma_proforient._mbou_sosh_5.2023-2024gg..pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20150%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%20%D0%94%D0%BE%D0%BD%D0%B0.pdf",
+      "local": "data/files/p-proforientaciya/soglashenie_150_kultur_dona.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D0%90%D0%9E%20%D0%9F%D0%BE%D1%87%D1%82%D0%B0%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.pdf",
+      "local": "data/files/p-proforientaciya/soglashenie_s_ao_pochta_rossii.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D0%A0%D0%93%D0%A3%D0%9F.pdf",
+      "local": "data/files/p-proforientaciya/soglashenie_s_rgup.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%B4%D0%B6%D0%B5%D0%BC.pdf",
+      "local": "data/files/p-proforientaciya/soglashenie_so_stroitelnym_kolledzhem.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%20%D1%81%20%D0%98%D0%92%D0%A2%20%20%D0%B8%D0%BC%20%D0%A1%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0.pdf",
+      "local": "data/files/p-proforientaciya/soglasheni_s_ivt_im_sedova.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BA%D0%B8/%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D1%81%20%D0%A0%D0%A0%D0%9E%D0%91%D0%A4%D0%9F%D0%A2%D0%98%20%D0%92%D0%B4%D0%BE%D1%85%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B5.pdf",
+      "local": "data/files/p-proforientaciya/sotrudnichestvo_s_rrobfpti_vdohnovenie.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80_%20%D0%A2%D0%B0%D0%BC%D0%BE%D0%B6%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F.pdf",
+      "local": "data/files/p-proforientaciya/dogovor_tamozhennaya_akademiya.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%BF%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F/%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%20%D0%BE%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%BC%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%20%D0%A6%D0%98%D0%A2.pdf",
+      "local": "data/files/p-proforientaciya/dogovor_o_setevom_sotrudnichestve_cit.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82%D0%B0%D0%BB%D0%BA%D0%B0/12.05.2023_%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.pdf",
+      "local": "data/files/p-proforientaciya/12.05.2023_prilozhenie.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82.%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0/13.11.2026/6_o_shtabe_SHVR.pdf",
+      "local": "data/files/p-shtab-vr/6_o_shtabe_SHVR.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82.%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0/13.11.2026/1_sozdanie_SHVR.pdf",
+      "local": "data/files/p-shtab-vr/1_sozdanie_SHVR.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82.%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0/13.11.2026/2_sostav_SHVR.pdf",
+      "local": "data/files/p-shtab-vr/2_sostav_SHVR.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82.%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0/13.11.2026/3_prikaz290_SHVR.pdf",
+      "local": "data/files/p-shtab-vr/3_prikaz290_SHVR.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82.%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0/13.11.2026/4_planControl_SHVR.pdf",
+      "local": "data/files/p-shtab-vr/4_planControl_SHVR.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82.%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0/13.11.2026/5_planSHVR.pdf",
+      "local": "data/files/p-shtab-vr/5_planSHVR.pdf"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82%D0%B0%D0%BB%D0%BA%D0%B0/09.09.2026.docx/SHTAB/analiz_SHVR_2_polugodie.docx",
+      "local": "data/files/p-shtab-vr/analiz_SHVR_2_polugodie.docx"
+    },
+    {
+      "url": "https://cosm5school.ru/images/files/documents/doc/%D0%B2%D0%BE%D1%81%D0%BF%D0%B8%D1%82%D0%B0%D0%BB%D0%BA%D0%B0/09.09.2026.docx/SHTAB/protocol_SHVR_1_and_2.docx",
+      "local": "data/files/p-shtab-vr/protocol_SHVR_1_and_2.docx"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://cosm5school.ru/antiterror/profilaktika-ekstremizma",
+      "local": "old_pages/antiterror_profilaktika-ekstremizma.html"
+    },
+    {
+      "url": "https://cosm5school.ru/gia/11-klass",
+      "local": "old_pages/gia_11-klass.html"
+    },
+    {
+      "url": "https://cosm5school.ru/gia/9-klass",
+      "local": "old_pages/gia_9-klass.html"
+    },
+    {
+      "url": "https://cosm5school.ru/informaionnaya-bezopastnost/304-detskie-bezopasnye-sajty",
+      "local": "old_pages/informaionnaya-bezopastnost_304-detskie-bezopasnye-sajty.html"
+    },
+    {
+      "url": "https://cosm5school.ru/informaionnaya-bezopastnost/305-normativnye-regulirovaniya",
+      "local": "old_pages/informaionnaya-bezopastnost_305-normativnye-regulirovaniya.html"
+    },
+    {
+      "url": "https://cosm5school.ru/informaionnaya-bezopastnost/306-pedagogicheskim-rabotnikam-o-ib",
+      "local": "old_pages/informaionnaya-bezopastnost_306-pedagogicheskim-rabotnikam-o-ib.html"
+    },
+    {
+      "url": "https://cosm5school.ru/informaionnaya-bezopastnost/307-dlya-roditelej-pamyatka-po-ib",
+      "local": "old_pages/informaionnaya-bezopastnost_307-dlya-roditelej-pamyatka-po-ib.html"
+    },
+    {
+      "url": "https://cosm5school.ru/informaionnaya-bezopastnost/308-uchenikam-informacionnaya-bezopasnost",
+      "local": "old_pages/informaionnaya-bezopastnost_308-uchenikam-informacionnaya-bezopasnost.html"
+    },
+    {
+      "url": "https://cosm5school.ru/informaionnaya-bezopastnost/333-lokalnye-akty-po-informacionnoj-bezopasnosti",
+      "local": "old_pages/informaionnaya-bezopastnost_333-lokalnye-akty-po-informacionnoj-bezopasnosti.html"
+    },
+    {
+      "url": "https://cosm5school.ru/informaionnaya-bezopastnost/348-bezopasnyj-internet",
+      "local": "old_pages/informaionnaya-bezopastnost_348-bezopasnyj-internet.html"
+    },
+    {
+      "url": "https://cosm5school.ru/informaionnaya-bezopastnost/forma-obratnoj-svyazi",
+      "local": "old_pages/informaionnaya-bezopastnost_forma-obratnoj-svyazi.html"
+    },
+    {
+      "url": "https://cosm5school.ru/letnij-lager",
+      "local": "old_pages/letnij-lager.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/dokumenty",
+      "local": "old_pages/ob-organizacii_dokumenty.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/finansovo-hozyajstvennaya-deyatelnost",
+      "local": "old_pages/ob-organizacii_finansovo-hozyajstvennaya-deyatelnost.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/goryachee-pitanie",
+      "local": "old_pages/ob-organizacii_goryachee-pitanie.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/goryachee-pitanie/ezhednevno-my-edim",
+      "local": "old_pages/ob-organizacii_goryachee-pitanie_ezhednevno-my-edim.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/goryachee-pitanie/food",
+      "local": "old_pages/ob-organizacii_goryachee-pitanie_food.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/materialno-tekhnicheskoe-obespechenie-i-osnashchennost-obrazovatelnogo-processa",
+      "local": "old_pages/ob-organizacii_materialno-tekhnicheskoe-obespechenie-i-osnashchennost-obrazovatelnogo-processa.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/materialno-tekhnicheskoe-obespechenie-i-osnashchennost-obrazovatelnogo-processa/dostupnaya-sreda",
+      "local": "old_pages/ob-organizacii_materialno-tekhnicheskoe-obespechenie-i-osnashchennost-obrazovatelnogo-processa_dostupnaya-sreda.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/mezhdunarodnoe-sotrudnichestvo",
+      "local": "old_pages/ob-organizacii_mezhdunarodnoe-sotrudnichestvo.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/nashi-uchitelya",
+      "local": "old_pages/ob-organizacii_nashi-uchitelya.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/obrazovanie",
+      "local": "old_pages/ob-organizacii_obrazovanie.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/obrazovatelnye-standarty",
+      "local": "old_pages/ob-organizacii_obrazovatelnye-standarty.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/pedagogicheskij-sostav",
+      "local": "old_pages/ob-organizacii_pedagogicheskij-sostav.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/platnye-obrazovatelnye-uslugi",
+      "local": "old_pages/ob-organizacii_platnye-obrazovatelnye-uslugi.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/stipendii-i-inye-vidy-materialnoj-podderzhki",
+      "local": "old_pages/ob-organizacii_stipendii-i-inye-vidy-materialnoj-podderzhki.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/struktura-i-organy-upravleniya-obrazovatelnoj-organizaciej",
+      "local": "old_pages/ob-organizacii_struktura-i-organy-upravleniya-obrazovatelnoj-organizaciej.html"
+    },
+    {
+      "url": "https://cosm5school.ru/ob-organizacii/vakantnye-mesta-dlya-priema-perevoda",
+      "local": "old_pages/ob-organizacii_vakantnye-mesta-dlya-priema-perevoda.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/345-pomoshch-pedagoga-psihologa",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_345-pomoshch-pedagoga-psihologa.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/346-semya-glavnaya-cennost-zhizni-rebenka",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_346-semya-glavnaya-cennost-zhizni-rebenka.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/443-goryachie-linii-po-okazaniyu-psikhologicheskoj-pomoshchi",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_443-goryachie-linii-po-okazaniyu-psikhologicheskoj-pomoshchi.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/449-informatsiya-o-rabote-munitsipalnykh-i-shkolnykh-psikhologicheskikh-sluzhb-dlya-okazaniya-pomoshchi-i-podderzhki-uchastnikam-gia",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_449-informatsiya-o-rabote-munitsipalnykh-i-shkolnykh-psikhologicheskikh-sluzhb-dlya-okazaniya-pomoshchi-i-podderzhki-uchastnikam-gia.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/462-vsemirnyj-den-rasprostraneniya-informatsii-o-probleme-autizma",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_462-vsemirnyj-den-rasprostraneniya-informatsii-o-probleme-autizma.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/463-profilaktika-samovolnykh-ukhodov",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_463-profilaktika-samovolnykh-ukhodov.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/468-zanyatie-bezopasnost-v-seti-internet",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_468-zanyatie-bezopasnost-v-seti-internet.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/537-gorodskoj-konkurs-videorolikov-ya-vybirayu-zhizn",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_537-gorodskoj-konkurs-videorolikov-ya-vybirayu-zhizn.html"
+    },
+    {
+      "url": "https://cosm5school.ru/psihologo-pedagogicheskoe-soprovozhdenie/565-upolnomochennyj-po-pravam-rebenka-v-mbou-sosh-5",
+      "local": "old_pages/psihologo-pedagogicheskoe-soprovozhdenie_565-upolnomochennyj-po-pravam-rebenka-v-mbou-sosh-5.html"
+    },
+    {
+      "url": "https://cosm5school.ru/shkolnyj-sportivnyj-klub/416-dokumenty-shkolnogo-sportivnogo-kluba",
+      "local": "old_pages/shkolnyj-sportivnyj-klub_416-dokumenty-shkolnogo-sportivnogo-kluba.html"
+    },
+    {
+      "url": "https://cosm5school.ru/shkolnyj-sportivnyj-klub/461-protokol-rezultatov-prezidentskikh-sportivnykh-igr",
+      "local": "old_pages/shkolnyj-sportivnyj-klub_461-protokol-rezultatov-prezidentskikh-sportivnykh-igr.html"
+    },
+    {
+      "url": "https://cosm5school.ru/vospitatelnaya-rabota/media-gruppa-novye-gorizonty",
+      "local": "old_pages/vospitatelnaya-rabota_media-gruppa-novye-gorizonty.html"
+    },
+    {
+      "url": "https://cosm5school.ru/vospitatelnaya-rabota/nastavnichestvo",
+      "local": "old_pages/vospitatelnaya-rabota_nastavnichestvo.html"
+    },
+    {
+      "url": "https://cosm5school.ru/vospitatelnaya-rabota/roditelskij-vseobuch",
+      "local": "old_pages/vospitatelnaya-rabota_roditelskij-vseobuch.html"
+    },
+    {
+      "url": "https://cosm5school.ru/vospitatelnaya-rabota/shkola-pdd",
+      "local": "old_pages/vospitatelnaya-rabota_shkola-pdd.html"
+    },
+    {
+      "url": "https://cosm5school.ru/vospitatelnaya-rabota/shkolnaya-sluzhba-primireniya",
+      "local": "old_pages/vospitatelnaya-rabota_shkolnaya-sluzhba-primireniya.html"
+    },
+    {
+      "url": "https://cosm5school.ru/vospitatelnaya-rabota/yuid",
+      "local": "old_pages/vospitatelnaya-rabota_yuid.html"
+    }
+  ]
+}
